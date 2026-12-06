@@ -333,7 +333,7 @@ function HomePage() {
             <div className="w-8 h-8 border-4 border-(--accent)/20 border-t-(--accent) rounded-full animate-spin" />
           </div>
         ) : randomPhotos.length > 0 ? (
-          <div className="-mx-16 overflow-hidden">
+          <div className="overflow-hidden">
             <PhotoSlideshow photos={randomPhotos} />
           </div>
         ) : null}
