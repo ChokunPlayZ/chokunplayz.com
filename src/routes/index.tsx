@@ -221,7 +221,7 @@ function HomePage() {
                 key={project.name}
                 name={project.name}
                 description={project.description}
-                url={project.url}
+                links={project.links}
                 tech={project.tech}
               />
             ))}
