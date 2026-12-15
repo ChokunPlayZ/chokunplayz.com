@@ -43,7 +43,7 @@ export function ProjectCard({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${name} ${link.label}`}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-(--accent) hover:bg-(--accent-hover) text-white text-xs font-medium transition-colors"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-(--accent)/10 hover:bg-(--accent)/20 border border-(--accent)/30 hover:border-(--accent)/60 text-(--text-primary) text-xs font-medium transition-colors"
             >
               {link.label}
               <ArrowUpRight className="w-3.5 h-3.5" />
