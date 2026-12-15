@@ -48,7 +48,7 @@ export const projects = [
     },
     {
         name: 'MCM',
-        description: 'Minecraft Container Manager, a self-hosted Minecraft server manager, powered by docker',
+        description: 'Minecraft Container Manager, a self-hosted Containerized Minecraft server manager.',
         links: [{ label: 'Repo', url: 'https://github.com/ChokunPlayZ/Minecraft-Container-Manager' }],
         tech: ['Docker', 'Minecraft', 'Node.js', 'TypeScript', 'React', 'TailwindCSS', 'GO'],
     },
@@ -65,16 +65,16 @@ export const projects = [
         tech: ['React', 'TailwindCSS', 'TanStack Start'],
     },
     {
-        name: 'TopVery',
-        description: 'Oversaw the developemnt of the infrastructure. Backend',
-        links: [{ label: 'Website', url: 'https://topvery.com/' }],
-        tech: ['Debian', 'Nginx', 'DirectAdmin', 'Docker', 'Astro', 'PostgreSQL'],
-    },
-    {
         name: 'PicHaus-OSS',
         description: '(Deprecated) The original self-hosted picture hosting service, succeeded by PicHaus',
         links: [{ label: 'Repo', url: 'https://github.com/ChokunPlayZ/PicHaus' }],
         tech: ['Docker', 'Nuxt.JS', 'Prisma', 'PostgreSQL', 'TailwindCSS'],
+    },
+    {
+        name: 'PicHaus',
+        description: 'All New Refreshed PicHaus, built with Astro Tanstack Start and ElysiaJS.',
+        links: [{ label: 'Website', url: 'https://pic.haus/' }],
+        tech: ['Astro', 'TanStack Start', 'ElysiaJS', 'PostgreSQL'],
     },
     {
         name: 'Haier-Zigbee',
@@ -85,7 +85,10 @@ export const projects = [
     {
         name: 'Meemai',
         description: 'Inteligent Thai Manga/LN Tracker',
-        links: [{ label: 'Repo', url: 'https://github.com/ChokunPlayZ/meemai' }],
+        links: [
+            { label: 'Repo', url: 'https://github.com/ChokunPlayZ/meemai' },
+            { label: 'Website', url: 'https://meemai.ckl.moe' },
+        ],
         tech: ['Next.JS', 'TailwindCSS', 'Node.JS', 'PostgreSQL'],
     },
     {
