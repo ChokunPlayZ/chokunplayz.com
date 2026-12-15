@@ -52,7 +52,7 @@ export const projects = [
         url: 'https://github.com/ChokunPlayZ/Minecraft-Container-Manager',
         tech: ['Docker', 'Minecraft', 'Node.js', 'TypeScript', 'React', 'TailwindCSS', 'GO'],
     },
-        {
+    {
         name: 'Tool',
         description: 'a on device tech tool for everyone',
         url: 'https://github.com/ChokunPlayZ/tool',
@@ -66,9 +66,9 @@ export const projects = [
     },
     {
         name: 'TopVery',
-        description: 'Developed the backend infrastructure',
+        description: 'Oversaw the developemnt of the infrastructure. Backend',
         url: 'https://topvery.com/',
-        tech: ['Debian', 'Nginx', 'DirectAdmin', 'Docker', 'PHP'],
+        tech: ['Debian', 'Nginx', 'DirectAdmin', 'Docker', 'Astro', 'PostgreSQL'],
     },
     {
         name: 'PicHaus-OSS',
@@ -77,11 +77,47 @@ export const projects = [
         tech: ['Docker', 'Nuxt.JS', 'Prisma', 'PostgreSQL', 'TailwindCSS'],
     },
     {
-        name: 'TangMa',
-        description: 'a dead-simple road trip Expense Tracker',
-        url: 'https://github.com/ChokunPlayZ/TangMa',
-        tech: ['Docker', 'Tanstack Start', 'React', 'TailwindCSS', 'Drizzle', 'PostgreSQL']
+        name: 'Haier-Zigbee',
+        description: 'ESP32 Based Zigbee adapter for your Haier AC',
+        url: 'https://github.com/ChokunPlayZ/haier-zigbee',
+        tech: ['ESP32', 'Zigbee', 'C++', 'Home Assistant', 'ESP-IDF', 'FreeRTOS'],
     },
+    {
+        name: 'Meemai',
+        description: 'Inteligent Thai Manga/LN Tracker',
+        url: 'https://github.com/ChokunPlayZ/meemai',
+        tech: ['Next.JS', 'TailwindCSS', 'Node.JS', 'PostgreSQL'],
+    },
+    {
+        name: 'hookInspector',
+        description: 'simple webhook inbox for developers',
+        url: 'https://github.com/ChokunPlayZ/hookInspector',
+        tech: ['Vite', 'React', 'TailwindCSS', 'Node.JS', 'PostgreSQL'],
+    },
+    {
+        name: 'php-postgres',
+        description: 'simple Docker Container for PHP with PostgreSQL support baked right in',
+        url: 'https://github.com/ChokunPlayZ/php-postgres',
+        tech: ['Docker', 'PHP', 'PostgreSQL'],
+    },
+    {
+        name: 'listen.moe mac toolbar',
+        description: 'A macOS toolbar app for listen.moe',
+        url: 'https://github.com/ChokunPlayZ/listen-moe-mac-toolbar',
+        tech: ['Swift', 'macOS', 'listen.moe'],
+    },
+    {
+        name: 'BC250 Power Control',
+        description: 'Power Controller firmware for BC-250 Board, on ESP32',
+        url: 'https://github.com/ChokunPlayZ/BC-250-Ctrl',
+        tech: ['ESP32', 'C++', 'ESP-IDF', 'FreeRTOS'],
+    },
+    {
+        name: 'Sofafin',
+        description: 'Jellyfin Client optimized for Gamescope/Controller',
+        url: 'https://github.com/ChokunPlayZ/sofafin',
+        tech: ['C++', 'Qt', 'Jellyfin'],
+    }
 ] as const
 
 // --- Experiences ---
