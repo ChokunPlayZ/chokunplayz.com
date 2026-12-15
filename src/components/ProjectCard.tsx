@@ -35,25 +35,19 @@ export function ProjectCard({
       </p>
 
       {links.length > 0 && (
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-4 text-sm font-medium">
-          {links.map((link, index) => (
-            <span key={link.url} className="inline-flex items-center gap-2">
-              {index > 0 && (
-                <span aria-hidden="true" className="text-(--text-muted)/50">
-                  |
-                </span>
-              )}
-              <a
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${name} ${link.label}`}
-                className="inline-flex items-center gap-1 text-(--accent) hover:underline underline-offset-4"
-              >
-                {link.label}
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
-            </span>
+        <div className="flex flex-wrap items-center gap-2 mb-4">
+          {links.map((link) => (
+            <a
+              key={link.url}
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${name} ${link.label}`}
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-(--accent) hover:bg-(--accent-hover) text-white text-xs font-medium transition-colors"
+            >
+              {link.label}
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
           ))}
         </div>
       )}
