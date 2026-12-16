@@ -43,7 +43,7 @@ export const fallbackToProxy =
 
 // Server-only: this module is also imported by client components.
 export const pichausApiBase = () =>
-  process.env.PICHAUS_API_URL ?? 'https://marin.pic.haus/api/external'
+  process.env.PICHAUS_API_URL ?? 'https://api.pichaus.app/api/external'
 
 // The cover's id isn't guaranteed on `coverPhoto`; fall back to parsing it
 // out of `previewImageUrl` (…/photos/{id}/thumb).
