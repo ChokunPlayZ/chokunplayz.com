@@ -54,6 +54,8 @@ Then I ran into a problem: the app felt terrible to use. I quickly realized that
 
 So I cut my losses and moved the app to [TanStack Start](https://tanstack.com/start), the same framework this site is built on. I knew it worked well, and I was already familiar with React, so it was an easy decision.
 
+The public pages stayed on Astro, because that part worked.
+
 ## Not reinventing the wheel
 
 Some pieces come from Immich, like the ML server and the WASM justified-layout library. There's no reason to reinvent something that already exists and works great.
