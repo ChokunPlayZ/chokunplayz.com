@@ -97,6 +97,14 @@ Connect also has features for cosplay shoots.
 
 Cosmode can store cosplayers' contact information. It also links to the event scheduling system, so you can accept appointments, shoot, develop, and deliver photos in one app with one subscription.
 
+## An API you can actually build on
+
+None of the providers out there had a good API. Google's was a pain to use.
+
+The original PicHaus already had an API, and it was pretty well built. It supported everything I needed.
+
+In the new version, I expanded it even further, with more control and proper permissions. It's complete enough that you could write your own Connect replacement, build a photo booth service on top of PicHaus, or make custom hardware that talks to PicHaus directly.
+
 ## What's next
 
 A lot more is coming. I add something to my backlog almost every day.
