@@ -11,6 +11,7 @@ import {
   getPhotoProxyUrl,
   getPhotoThumbnailUrl,
 } from '../lib/photos'
+import { PhotoCredit } from './PhotoCredit'
 import { useTheme } from './ThemeProvider'
 import type { PichausAlbum, PichausPhoto } from '../lib/photos'
 
@@ -232,6 +233,7 @@ function AlbumView({
                     {total} photo{total !== 1 ? 's' : ''}
                   </p>
                 )}
+                <PhotoCredit className="mt-1" />
               </div>
             </div>
           </div>
@@ -560,6 +562,7 @@ export function PhotoMode({
                   {albums.length} events across {grouped.length} year
                   {grouped.length !== 1 ? 's' : ''}
                 </p>
+                <PhotoCredit className="mt-2" />
               </div>
 
               <div className="relative">

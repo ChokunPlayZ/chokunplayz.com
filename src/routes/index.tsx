@@ -23,6 +23,7 @@ import { ProjectCard } from '../components/ProjectCard'
 import { PhotoAlbumCard } from '../components/PhotoAlbumCard'
 import { SocialLinks } from '../components/SocialLinks'
 import { ThemeToggle } from '../components/ThemeToggle'
+import { PhotoCredit } from '../components/PhotoCredit'
 import { PhotoSlideshow } from '../components/PhotoSlideshow'
 import { Typewriter } from '../components/Typewriter'
 import { FloatingShapes } from '../components/FloatingShapes'
@@ -306,6 +307,7 @@ function HomePage() {
               }}
             </Await>
           </Suspense>
+          <PhotoCredit className="mt-6 text-center" />
         </Section>
 
         {/* ── Recent Shots ──────────────────────────────────────── */}
@@ -333,9 +335,12 @@ function HomePage() {
               <div className="w-8 h-8 border-4 border-(--accent)/20 border-t-(--accent) rounded-full animate-spin" />
             </div>
           ) : randomPhotos.length > 0 ? (
-            <div className="overflow-hidden">
-              <PhotoSlideshow photos={randomPhotos} />
-            </div>
+            <>
+              <div className="overflow-hidden">
+                <PhotoSlideshow photos={randomPhotos} />
+              </div>
+              <PhotoCredit className="mt-6 px-6 text-center" />
+            </>
           ) : null}
         </section>
 
