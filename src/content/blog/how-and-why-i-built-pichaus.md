@@ -115,6 +115,12 @@ That's why PicHaus is built so that limits are shared. You can share your subscr
 
 Version one never got real team features. This time, teams are built this way on purpose.
 
+### The legendary workspace switcher
+
+And of course, the legendary workspace switcher.
+
+Switch between teams and work however you like. Teams are isolated from each other, so you aren't limited. Got 10 people? You don't have to share one account between all 10. Just invite each of your team members.
+
 ## What's next
 
 A lot more is coming. I add something to my backlog almost every day.
