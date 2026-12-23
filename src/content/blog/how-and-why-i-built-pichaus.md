@@ -107,6 +107,14 @@ The original PicHaus already had an API, and it was pretty well built. It suppor
 
 In the new version, I expanded it even further, with more control and proper permissions. It's complete enough that you could write your own Connect replacement, build a photo booth service on top of PicHaus, or make custom hardware that talks to PicHaus directly.
 
+## My rule for PicHaus: more for less
+
+You're paying for it, so you should get something worth the money.
+
+That's why PicHaus is built so that limits are shared. You can share your subscription with a team you own. If you want to get your money's worth by "team sharing", go for it. I won't be against it. If you pay for 16 GB, you get to use all 16 GB, however you split it.
+
+Version one never got real team features. This time, teams are built this way on purpose.
+
 ## What's next
 
 A lot more is coming. I add something to my backlog almost every day.
