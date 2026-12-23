@@ -101,7 +101,7 @@ Cosmode can store cosplayers' contact information. It also links to the event sc
 
 ## An API you can actually build on
 
-None of the providers out there had a good API. Google's was a pain to use.
+None of the photographer-focused platforms out there have a usable API.
 
 The original PicHaus already had an API, and it was pretty well built. It supported everything I needed.
 
