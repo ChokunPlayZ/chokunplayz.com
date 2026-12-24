@@ -579,6 +579,291 @@ dialog::backdrop {
 }
 
 /* ============================================================
+   PARTNER PERKS: the same ink, with pink in place of the blue
+   ============================================================ */
+
+.perks {
+  --spot: #f472b6;
+  --spot2: #f472b6;
+  --link: #be185d;
+  --tint: #fdf2f8;
+  --seal: #dc2626;
+  position: relative;
+  min-height: 100svh;
+  padding: 44px max(14px, 50% - 430px) 90px;
+  background: var(--tint);
+}
+[data-theme='dark'] .perks {
+  --spot: #f9a8d4;
+  --spot2: #f9a8d4;
+  --link: #f9a8d4;
+  --soft: #fbcfe8;
+  --tint: var(--paper);
+  --seal: #f87171;
+}
+.perks svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.8;
+}
+.perks header {
+  /* clear of the day and night switch */
+  padding-right: 110px;
+}
+.perks header svg {
+  width: 38px;
+  height: 38px;
+  margin-bottom: 10px;
+  fill: var(--spot);
+  stroke-width: 1.5;
+}
+.perks h1 {
+  margin-bottom: 6px;
+  font-size: 30px;
+  line-height: 1.2;
+}
+.perks h2 {
+  font-size: 18px;
+  line-height: 1.3;
+}
+.perks h3 {
+  font: inherit;
+  font-size: 16px;
+}
+
+/* one sheet of coupons, dashed where it tears */
+.coupons {
+  position: relative;
+  margin-top: 34px;
+  border: 2.5px solid var(--ink);
+  background: var(--board);
+}
+.coupons h2 {
+  padding: 10px 16px 11px;
+  border-bottom: 2.5px solid var(--ink);
+  background: var(--spot);
+  color: var(--on);
+}
+.coupons ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.coupons li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 92px;
+  border-top: 2px dashed var(--ink);
+}
+.coupons li:nth-child(-n + 2) {
+  border-top: 0;
+}
+.coupons li:nth-child(even) {
+  border-left: 2px dashed var(--ink);
+}
+.coupons li > div {
+  padding: 14px 14px 18px 16px;
+}
+.coupons h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.coupons h3 svg {
+  color: var(--link);
+}
+.coupons li p {
+  margin-top: 4px;
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.coupons button {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 6px;
+  border-left: 2px dotted var(--ink);
+  font-size: 14px;
+  cursor: pointer;
+}
+/* the whole coupon can be pressed */
+.coupons button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.coupons button:hover,
+.coupons li:hover button {
+  background: var(--spot);
+  color: var(--on);
+}
+.coupons button:focus-visible {
+  outline-offset: -5px;
+}
+.coupons small {
+  font-size: 12px;
+}
+.coupons button[aria-pressed='true'],
+.coupons li:hover button[aria-pressed='true'] {
+  background: none;
+  color: var(--soft);
+}
+.coupons .scissors {
+  position: absolute;
+  right: 26px;
+  bottom: -12.5px;
+  transform: scaleX(-1);
+  background: var(--tint);
+}
+
+.hanko {
+  display: grid;
+  place-content: center;
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--seal);
+  border-radius: 50%;
+  color: var(--seal);
+  font: 900 24px/1 var(--font-ja);
+  transform: rotate(-12deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hanko {
+    animation: hanko 0.22s cubic-bezier(0.3, 0, 0.4, 1.4) backwards;
+  }
+}
+@keyframes hanko {
+  from {
+    transform: rotate(-4deg) scale(1.9);
+    opacity: 0;
+  }
+}
+
+.perks .more {
+  margin-top: 26px;
+  text-align: center;
+}
+
+.application {
+  margin-top: 26px;
+  border: 2.5px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+  background: var(--board);
+}
+.application h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-bottom: 2.5px solid var(--ink);
+}
+.application h2 i {
+  color: var(--link);
+  font: 900 20px/1 var(--font-ja);
+}
+.application .boxes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.application fieldset {
+  min-width: 0;
+  padding: 14px 18px 16px;
+}
+.application fieldset + fieldset {
+  border-left: 1.5px solid var(--ink);
+}
+.application legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 4px;
+  color: var(--link);
+}
+.application label {
+  clear: both;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 10px 0;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.application input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  accent-color: var(--spot);
+}
+.application .note {
+  display: flex;
+  gap: 13px;
+  padding: 16px 18px;
+  border: solid var(--ink);
+  border-width: 1.5px 0;
+}
+.application .note svg,
+.application .note h3 {
+  color: var(--seal);
+}
+.application blockquote {
+  padding: 18px;
+}
+.application .sign {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  border-top: 1.5px solid var(--ink);
+}
+.application .btn {
+  background: var(--spot);
+  color: var(--on);
+}
+.application .btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.application .seal {
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: 84px;
+  height: 84px;
+  border: 1.5px dashed var(--soft);
+  color: var(--soft);
+  font: 900 20px/1 var(--font-ja);
+}
+.application .hanko {
+  width: 78px;
+  height: 78px;
+}
+
+@media (max-width: 699px) {
+  .perks {
+    padding-top: 26px;
+  }
+  .perks h1 {
+    font-size: 26px;
+  }
+  .coupons ul,
+  .application .boxes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .coupons li:nth-child(2) {
+    border-top: 2px dashed var(--ink);
+  }
+  .coupons li:nth-child(even) {
+    border-left: 0;
+  }
+  .application fieldset + fieldset {
+    border-top: 1.5px solid var(--ink);
+    border-left: 0;
+  }
+}
+
+/* ============================================================
    BLOG CONTENT
    ============================================================ */
 

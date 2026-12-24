@@ -16,7 +16,8 @@ import type { SeasonalConfig } from '../data/seasonal'
 
 // The Japanese on the signs and in the drawings; asking for these characters
 // only keeps the font to a few kilobytes.
-const SIGN_TEXT = FLOORS.map((f) => f.ja).join('') + '昼夜替玉新刊らーめん'
+const SIGN_TEXT =
+  FLOORS.map((f) => f.ja).join('') + '昼夜替玉新刊らーめん済申込書印本気？'
 const GOOGLE_FONTS = 'https://fonts.googleapis.com/css2?display=swap'
 const FONT_STYLES = [
   `${GOOGLE_FONTS}&family=Dela+Gothic+One&family=Klee+One:wght@400;600&family=Mali:wght@500;600`,

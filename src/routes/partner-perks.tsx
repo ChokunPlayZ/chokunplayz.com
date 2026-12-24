@@ -1,10 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 import {
-  AlertTriangle,
   Camera,
   Car,
-  Check,
   Cloud,
   Cpu,
   Film,
@@ -13,238 +11,263 @@ import {
   Mail,
   MapPin,
   Monitor,
+  Scissors,
   Server,
-  Sparkles,
+  TriangleAlert,
   Wifi,
   Wrench,
   Youtube,
   Zap,
 } from 'lucide-react'
+import { ThemeToggle } from '../components/ThemeToggle'
+import type { LucideIcon } from 'lucide-react'
 
 export const Route = createFileRoute('/partner-perks')({
+  head: () => ({
+    meta: [
+      { title: 'Partner Perks, Chokun' },
+      { name: 'robots', content: 'noindex' },
+    ],
+  }),
   component: PartnerPerks,
 })
 
+interface Perk {
+  icon: LucideIcon
+  title: string
+  description: string
+}
+
+const SERVICES: Array<Perk> = [
+  {
+    icon: Car,
+    title: 'Personal Driver',
+    description:
+      "On-call transportation to anywhere you need to go, I'm not letting another girl touch a car so please just sit and relax.",
+  },
+  {
+    icon: Zap,
+    title: 'Electrician',
+    description: 'Fixing lights, switches, and anything that sparks.',
+  },
+  {
+    icon: Wrench,
+    title: 'Plumber',
+    description: "Handling leaks and clogs so you don't have to.",
+  },
+  {
+    icon: Wifi,
+    title: 'Internet Guy',
+    description: 'Guaranteed 99.9% uptime and tech support. 24/7',
+  },
+  {
+    icon: Monitor,
+    title: 'Computer Tech',
+    description:
+      'Hardware repairs, software fixes, and custom builds (hardware is expensive, bring your own).',
+  },
+  {
+    icon: Camera,
+    title: 'Photographer',
+    description: 'Professional photo shoots for your Instagram.',
+  },
+]
+
+const ACCESS: Array<Perk> = [
+  {
+    icon: HardDrive,
+    title: '36TB NAS Access',
+    description: 'Unlimited storage, for files and photo backups.',
+  },
+  {
+    icon: Film,
+    title: 'Personal Media Collection',
+    description: '200+ Anime, 60+ Movies, growing daily.',
+  },
+  {
+    icon: Youtube,
+    title: 'YouTube Premium',
+    description: "there's one free slot.",
+  },
+  {
+    icon: Server,
+    title: 'Web Hosting & Compute',
+    description: 'Free resources for your silly projects.',
+  },
+  {
+    icon: Cloud,
+    title: 'iCloud+ Subscription',
+    description: "if you're an apple sheep, welcome.",
+  },
+  {
+    icon: Mail,
+    title: 'Custom Email',
+    description: 'Your own @ckl.moe email address.',
+  },
+  {
+    icon: MapPin,
+    title: 'Real-time Location',
+    description:
+      "other guys hesitant when giving you this, I'm not going anywhere anyway. (iSheep only)",
+  },
+  {
+    icon: Cpu,
+    title: 'Hardware Lab Access',
+    description:
+      'Full access to my lab and extensive microcontroller collection.',
+  },
+]
+
+const MUST_HAVES = [
+  'A girl',
+  'Must breathe (negotiable)',
+  'Patient (required) (I can be very annoying so please be patient)',
+  'Can tolerate me spending a lot of money on hardware',
+]
+
+const BONUS_POINTS = [
+  'Collects Manga',
+  'Collects Figures',
+  'Reads Light Novels',
+  'Likes to watch anime',
+  'Codes',
+]
+
 function PartnerPerks() {
-  const [isBthClicked, setIsBthClicked] = useState(false)
+  return (
+    <main className="perks">
+      <ThemeToggle />
+      <header>
+        <Heart aria-hidden="true" />
+        <h1>Partner Perks</h1>
+        <p>Exclusive benefits package for my special one.</p>
+        <p>Terms and conditions apply (mostly hugs).</p>
+      </header>
+      <CouponSheet title="Personal Services" perks={SERVICES} />
+      <CouponSheet
+        title="Tech & Media Access"
+        perks={ACCESS}
+        firstNumber={SERVICES.length + 1}
+      />
+      <p className="more">...and more to come!</p>
+      <Application />
+    </main>
+  )
+}
+
+function CouponSheet({
+  title,
+  perks,
+  firstNumber = 1,
+}: {
+  title: string
+  perks: Array<Perk>
+  firstNumber?: number
+}) {
+  return (
+    <section className="coupons">
+      <h2>{title}</h2>
+      <ul>
+        {perks.map((perk, i) => (
+          <Coupon key={perk.title} perk={perk} number={firstNumber + i} />
+        ))}
+      </ul>
+      <Scissors className="scissors" aria-hidden="true" />
+    </section>
+  )
+}
+
+/** Redeeming one stamps it 済, "done". It can be used again, of course. */
+function Coupon({ perk, number }: { perk: Perk; number: number }) {
+  const [redeemed, setRedeemed] = useState(false)
+  const { icon: Icon, title, description } = perk
 
   return (
-    <div className="min-h-screen bg-pink-50 dark:bg-slate-900 flex flex-col items-center py-20 px-6 font-sans">
-      <div className="max-w-3xl w-full space-y-12">
-        <header className="text-center space-y-4">
-          <div className="inline-flex items-center justify-center p-4 bg-pink-100 dark:bg-pink-900/30 rounded-full mb-6 animate-bounce-slow">
-            <Heart className="w-12 h-12 text-pink-500 fill-pink-500" />
-          </div>
-          <h1 className="text-5xl md:text-6xl font-black text-slate-800 dark:text-white tracking-tight">
-            Partner <span className="text-pink-500">Perks</span>
-          </h1>
-          <p className="text-xl text-slate-600 dark:text-slate-300 max-w-lg mx-auto leading-relaxed">
-            Exclusive benefits package for my special one.
-            <br className="hidden md:block" />
-            Terms and conditions apply (mostly hugs).
-          </p>
-        </header>
+    <li>
+      <div>
+        <h3>
+          <Icon aria-hidden="true" />
+          {title}
+        </h3>
+        <p>{description}</p>
+      </div>
+      <button
+        type="button"
+        aria-pressed={redeemed}
+        aria-label={`Redeem ${title}`}
+        onClick={() => setRedeemed(!redeemed)}
+      >
+        <small>No. {String(number).padStart(2, '0')}</small>
+        {redeemed ? (
+          <span className="hanko" lang="ja">
+            済
+          </span>
+        ) : (
+          <span>Redeem</span>
+        )}
+      </button>
+    </li>
+  )
+}
 
-        <section className="space-y-6">
-          <h2 className="text-2xl font-bold text-slate-800 dark:text-white flex items-center gap-3">
-            <span className="w-8 h-1 bg-pink-500 rounded-full"></span>
-            Personal Services
-          </h2>
-          <div className="grid gap-4 md:grid-cols-2">
-            <PerkCard
-              icon={<Car />}
-              title="Personal Driver"
-              description="On-call transportation to anywhere you need to go, I'm not letting another girl touch a car so please just sit and relax."
-            />
-            <PerkCard
-              icon={<Zap />}
-              title="Electrician"
-              description="Fixing lights, switches, and anything that sparks."
-            />
-            <PerkCard
-              icon={<Wrench />}
-              title="Plumber"
-              description="Handling leaks and clogs so you don't have to."
-            />
-            <PerkCard
-              icon={<Wifi />}
-              title="Internet Guy"
-              description="Guaranteed 99.9% uptime and tech support. 24/7"
-            />
-            <PerkCard
-              icon={<Monitor />}
-              title="Computer Tech"
-              description="Hardware repairs, software fixes, and custom builds (hardware is expensive, bring your own)."
-            />
-            <PerkCard
-              icon={<Camera />}
-              title="Photographer"
-              description="Professional photo shoots for your Instagram."
-            />
-          </div>
-        </section>
+function Application() {
+  const [applied, setApplied] = useState(false)
 
-        <section className="space-y-6">
-          <h2 className="text-2xl font-bold text-slate-800 dark:text-white flex items-center gap-3">
-            <span className="w-8 h-1 bg-pink-500 rounded-full"></span>
-            Tech & Media Access
-          </h2>
-          <div className="grid gap-4 md:grid-cols-2">
-            <PerkCard
-              icon={<HardDrive />}
-              title="36TB NAS Access"
-              description="Unlimited storage, for files and photo backups."
-            />
-            <PerkCard
-              icon={<Film />}
-              title="Personal Media Collection"
-              description="200+ Anime, 60+ Movies, growing daily."
-            />
-            <PerkCard
-              icon={<Youtube />}
-              title="YouTube Premium"
-              description="there's one free slot."
-            />
-            <PerkCard
-              icon={<Server />}
-              title="Web Hosting & Compute"
-              description="Free resources for your silly projects."
-            />
-            <PerkCard
-              icon={<Cloud />}
-              title="iCloud+ Subscription"
-              description="if you're an apple sheep, welcome."
-            />
-            <PerkCard
-              icon={<Mail />}
-              title="Custom Email"
-              description="Your own @ckl.moe email address."
-            />
-            <PerkCard
-              icon={<MapPin />}
-              title="Real-time Location"
-              description="other guys hesitant when giving you this, I'm not going anywhere anyway. (iSheep only)"
-            />
-            <PerkCard
-              icon={<Cpu />}
-              title="Hardware Lab Access"
-              description="Full access to my lab and extensive microcontroller collection."
-            />
-          </div>
-        </section>
-
-        <section className="space-y-6">
-          <h2 className="text-2xl font-bold text-slate-800 dark:text-white flex items-center gap-3">
-            <span className="w-8 h-1 bg-pink-500 rounded-full"></span>
-            Requirements
-          </h2>
-          <div className="bg-white dark:bg-slate-800 rounded-3xl shadow-lg border border-slate-100 dark:border-slate-700 p-8 space-y-8">
-            <div className="space-y-4">
-              <h3 className="font-bold text-slate-800 dark:text-white text-lg flex items-center gap-2">
-                <Check className="w-5 h-5 text-green-500" />
-                Must Haves
-              </h3>
-              <ul className="space-y-3">
-                <RequirementItem text="A girl" />
-                <RequirementItem text="Must breathe (negotiable)" />
-                <RequirementItem text="Patient (required) (I can be very annoying so please be patient)" />
-                <RequirementItem text="Can tolerate me spending a lot of money on hardware" />
-              </ul>
-            </div>
-
-            <div className="space-y-4">
-              <h3 className="font-bold text-slate-800 dark:text-white text-lg flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-yellow-500" />
-                Bonus Points
-              </h3>
-              <ul className="space-y-3">
-                <RequirementItem text="Collects Manga" />
-                <RequirementItem text="Collects Figures" />
-                <RequirementItem text="Reads Light Novels" />
-                <RequirementItem text="Likes to watch anime" />
-                <RequirementItem text="Codes" />
-              </ul>
-            </div>
-
-            <div className="bg-red-50 dark:bg-red-900/20 p-6 rounded-2xl border border-red-100 dark:border-red-900/30 flex gap-4">
-              <AlertTriangle className="w-6 h-6 text-red-500 shrink-0" />
-              <div className="space-y-1">
-                <h4 className="font-bold text-red-700 dark:text-red-400">
-                  Important Note
-                </h4>
-                <p className="text-sm text-red-600 dark:text-red-300 leading-relaxed">
-                  For the love of god, please have a clear plan when going
-                  anywhere. Don't change the plan every second. My GPS runs on
-                  logic, not vibes.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <div className="p-8 bg-white dark:bg-slate-800 rounded-3xl shadow-xl border border-pink-100 dark:border-pink-900/20 text-center space-y-4 transform hover:scale-[1.02] transition-transform">
-          <p className="text-xl font-medium text-slate-800 dark:text-white">
-            ...and more to come!
-          </p>
-          <div className="h-px w-24 bg-pink-200 dark:bg-pink-800 mx-auto"></div>
-          <p className="text-slate-600 dark:text-slate-400 italic">
-            "My mom said having me around make her life much easier, you get all
-            that and more."
+  return (
+    <section className="application">
+      <h2>
+        Requirements <i lang="ja">申込書</i>
+      </h2>
+      <div className="boxes">
+        <Checklist title="Must Haves" items={MUST_HAVES} />
+        <Checklist title="Bonus Points" items={BONUS_POINTS} />
+      </div>
+      <div className="note">
+        <TriangleAlert aria-hidden="true" />
+        <div>
+          <h3>Important Note</h3>
+          <p>
+            For the love of god, please have a clear plan when going anywhere.
+            Don't change the plan every second. My GPS runs on logic, not vibes.
           </p>
         </div>
-
-        <div className="mt-8 text-center pb-8">
-          {!isBthClicked ? (
+      </div>
+      <blockquote>
+        "My mom said having me around make her life much easier, you get all
+        that and more."
+      </blockquote>
+      <div className="sign">
+        <div aria-live="polite">
+          {applied ? (
+            <p>Why are you clicking this anyway?</p>
+          ) : (
             <button
-              onClick={() => setIsBthClicked(true)}
-              className="px-8 py-3 bg-pink-500 hover:bg-pink-600 text-white font-bold rounded-full shadow-lg hover:shadow-pink-500/30 transition-all transform hover:-translate-y-1 active:translate-y-0 cursor-pointer"
+              type="button"
+              className="btn"
+              onClick={() => setApplied(true)}
             >
               Apply Now
             </button>
-          ) : (
-            <p className="text-pink-500 font-bold text-lg">
-              Why are you clicking this anyway?
-            </p>
           )}
         </div>
+        <div className="seal" lang="ja" aria-hidden="true">
+          {applied ? <span className="hanko">本気？</span> : '印'}
+        </div>
       </div>
-    </div>
+    </section>
   )
 }
 
-function PerkCard({
-  icon,
-  title,
-  description,
-}: {
-  icon: React.ReactNode
-  title: string
-  description: string
-}) {
+function Checklist({ title, items }: { title: string; items: Array<string> }) {
   return (
-    <div className="group p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 hover:border-pink-200 dark:hover:border-pink-800 hover:shadow-lg transition-all duration-300">
-      <div className="flex items-start gap-4">
-        <div className="p-3 bg-slate-50 dark:bg-slate-700/50 rounded-xl text-slate-600 dark:text-slate-300 group-hover:text-pink-500 group-hover:bg-pink-50 dark:group-hover:bg-pink-900/20 transition-colors">
-          {icon}
-        </div>
-        <div>
-          <h3 className="font-bold text-slate-800 dark:text-white mb-1 group-hover:text-pink-600 dark:group-hover:text-pink-400 transition-colors">
-            {title}
-          </h3>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            {description}
-          </p>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function RequirementItem({ text }: { text: string }) {
-  return (
-    <li className="flex items-center gap-3 text-slate-600 dark:text-slate-300">
-      <div className="w-1.5 h-1.5 rounded-full bg-pink-400 shrink-0" />
-      <span>{text}</span>
-    </li>
+    <fieldset>
+      <legend>{title}</legend>
+      {items.map((item) => (
+        <label key={item}>
+          <input type="checkbox" />
+          {item}
+        </label>
+      ))}
+    </fieldset>
   )
 }
