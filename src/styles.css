@@ -1,4 +1,6 @@
-@import 'tailwindcss';
+/* Only src holds class names. Docker builds without .gitignore, so Tailwind would
+   also read the build output and give the server and browser different files. */
+@import 'tailwindcss' source('.');
 @import './building/building.css';
 
 /* Sync Tailwind's dark: variant with the [data-theme] attribute toggle */
