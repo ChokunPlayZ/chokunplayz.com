@@ -1,7 +1,7 @@
 import { JustifiedLayout } from '@immich/justified-layout-wasm'
 import { Link } from '@tanstack/react-router'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { averageColor, fadeIn } from '../lib/fadeIn'
+import { blurBehind, fadeIn } from '../lib/fadeIn'
 import {
   fallbackToProxy,
   formatPhotoDate,
@@ -69,7 +69,7 @@ function PhotoGrid({
                 left,
                 width: w,
                 height,
-                backgroundColor: averageColor(photo.blurhash),
+                ...blurBehind(photo.blurhash),
               }}
               aria-label={`Photo ${i + 1}, open larger`}
               onClick={() => onOpen(photo)}

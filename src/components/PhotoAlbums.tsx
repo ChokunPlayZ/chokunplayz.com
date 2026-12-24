@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { fadeIn } from '../lib/fadeIn'
+import { blurBehind, fadeIn } from '../lib/fadeIn'
 import {
   PHOTO_TIME_ZONE,
   fallbackToProxy,
@@ -50,16 +50,18 @@ function AlbumLine({ album }: { album: PichausAlbum }) {
       <Link to="/photos" search={{ album: album.id }}>
         <span className="cover">
           {cover && (
-            <img
-              ref={fadeIn}
-              src={getPhotoThumbnailUrl(cover)}
-              onError={fallbackToProxy(cover.id, 'thumb')}
-              width={cover.width || undefined}
-              height={cover.height || undefined}
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
+            <span style={blurBehind(cover.blurhash)}>
+              <img
+                ref={fadeIn}
+                src={getPhotoThumbnailUrl(cover)}
+                onError={fallbackToProxy(cover.id, 'thumb')}
+                width={cover.width || undefined}
+                height={cover.height || undefined}
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
           )}
         </span>
         <span className="album-text">

@@ -87,6 +87,7 @@ export interface PichausAlbum {
     id: string
     width: number
     height: number
+    blurhash?: string | null
     signedThumbnailUrl?: string | null
   }
 }
@@ -193,6 +194,7 @@ async function fetchWebAlbums() {
                       id: coverId,
                       width: cp?.width ?? 0,
                       height: cp?.height ?? 0,
+                      blurhash: cp?.blurhash ?? null,
                       signedThumbnailUrl: cp?.signedThumbnailUrl ?? null,
                     }
                   : undefined,

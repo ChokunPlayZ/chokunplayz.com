@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { averageColor, fadeIn } from '../lib/fadeIn'
+import { blurBehind, fadeIn } from '../lib/fadeIn'
 import {
   fallbackToProxy,
   getPhotoThumbnailUrl,
@@ -154,7 +154,7 @@ export function PhotoRails({ photos }: { photos: Array<PichausPhoto> }) {
                       style={
                         {
                           '--k': k % 8,
-                          backgroundColor: averageColor(photo.blurhash),
+                          ...blurBehind(photo.blurhash),
                         } as React.CSSProperties
                       }
                       /* the copies only fill the loop */

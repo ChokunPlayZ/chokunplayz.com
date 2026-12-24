@@ -449,6 +449,14 @@ img.loading {
   max-width: 132px;
   max-height: 92px;
 }
+.cover span {
+  display: grid;
+}
+/* PicHaus doesn't tell a cover's shape, and most of them are landscape */
+.cover span:has(img.loading) {
+  width: 132px;
+  aspect-ratio: 3 / 2;
+}
 .album-text {
   display: grid;
   line-height: 1.4;
@@ -570,6 +578,9 @@ img.loading {
   .cover img {
     max-width: 108px;
     max-height: 76px;
+  }
+  .cover span:has(img.loading) {
+    width: 108px;
   }
 }
 
