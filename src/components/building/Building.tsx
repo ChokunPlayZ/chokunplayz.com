@@ -111,7 +111,7 @@ function Lift({ floor }: { floor: Floor }) {
     <>
       <button
         type="button"
-        className={floor.id === 'roof' ? 'lift' : 'lift on'}
+        className="lift"
         aria-haspopup="dialog"
         onClick={() => directory.current?.showModal()}
       >

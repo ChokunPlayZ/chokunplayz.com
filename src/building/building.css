@@ -961,52 +961,9 @@
     .corner img {
       max-height: 220px;
     }
+    /* the lift button holds the directory here */
     .side {
-      position: relative;
-      right: auto;
-      top: auto;
-      width: auto;
-      padding: 24px 14px 26px;
-      background: var(--paper);
-      border: solid var(--ink);
-      border-width: 3px 3px 0;
-    }
-    .tower {
-      position: relative;
-      top: auto;
-    }
-    .tower::before {
-      content: '';
-      position: absolute;
-      left: 50%;
-      top: -24px;
-      bottom: -26px;
-      width: 14px;
-      margin-left: -7px;
-      border: solid var(--ink);
-      border-width: 0 2px;
-      background: repeating-linear-gradient(
-        180deg,
-        var(--ink) 0 1px,
-        var(--paper) 1px 12px
-      );
-    }
-    .side .signs {
-      grid-template-columns: 1fr 1fr;
-      gap: 12px 34px;
-    }
-    .side .signs li::before {
       display: none;
-    }
-    .side .signs li::after {
-      left: 100%;
-      width: 12px;
-      top: 14px;
-      bottom: 14px;
-    }
-    .side .signs li:nth-child(even)::after {
-      left: auto;
-      right: 100%;
     }
     .signs li:nth-child(3n + 2) a {
       min-height: 58px;
@@ -1024,18 +981,6 @@
       border: 2.5px solid var(--ink);
       background: var(--board);
       cursor: pointer;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(12px);
-      transition:
-        transform 0.2s,
-        opacity 0.2s,
-        visibility 0.2s;
-    }
-    .lift.on {
-      opacity: 1;
-      visibility: visible;
-      transform: none;
     }
     .lift b {
       font: 400 15px/1 var(--font-display);
@@ -1094,11 +1039,11 @@
     }
     .hello {
       width: auto;
-      padding-top: 22px;
+      /* clear of the day and night switch */
+      padding-top: 72px;
     }
     .hello h1 {
       font-size: 24px;
-      padding-right: 100px;
     }
     .typing,
     .typing-still {
