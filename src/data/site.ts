@@ -7,7 +7,7 @@
 export const profile = {
     name: 'Chokun',
     intro: "I'm a self-taught fullstack engineer from Thailand. Come on in, there are six floors and a basement.",
-    about: "I'm passionate about everything in technology, and engineering isn't only software. My field runs through mechanical, network, software and more. I love finding out new things, learning from others' mistakes, and improving on them.",
+    about: "I'm passionate about everything in technology, and engineering isn't only software. My field runs through mechanical, network, software and more, and I'm MTCNA certified. I love finding out new things, learning from others' mistakes, and improving on them.",
     titles: ['Developer', 'Network Engineer', 'Photographer', 'Mechanical Engineer', 'Maker', 'Homelabber'],
 }
 

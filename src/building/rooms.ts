@@ -563,6 +563,20 @@ const ROOMS = {
         L.f,
       )
       P.rect(-4, 96, 62, 4, 'w', L.m)
+      /* the MikroTik certificate, framed above the monitors */
+      const C = v.front(D, sx - (phone ? 142 : 150), 172)
+      C.rect(0, 0, 58, 42, 'k', L.c)
+      C.rect(3, 3, 52, 36, 'w', L.f)
+      C.text('MTCNA', 29, 14, 8.6 * v.u)
+      C.segs(
+        [
+          [10, 23, 48, 23],
+          [10, 27, 36, 27],
+          [10, 32, 28, 32],
+        ],
+        L.f,
+      )
+      C.circ(45, 31, 4, 's', L.f)
       const B = v.side(0, 0, 0)
       for (let k = 0; k < 2; k++)
         shelfSide(v, B, 60, 150 + k * 42, 150, 34, sideBooks[k])
