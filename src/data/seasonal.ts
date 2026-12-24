@@ -9,6 +9,7 @@ export interface SeasonalEvent {
   waifu: {
     enabled: boolean
     url: string
+    alt?: string
     position: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'
     styles?: React.CSSProperties
   }
@@ -17,6 +18,13 @@ export interface SeasonalEvent {
     intensity: number
   }
 }
+
+const birthday = (id: string, month: number, day: number): SeasonalEvent => ({
+  id,
+  schedule: { startMonth: month, startDay: day, endMonth: month, endDay: day },
+  waifu: { enabled: false, url: '', position: 'bottom-left' },
+  snow: { enabled: false, intensity: 0 },
+})
 
 export const seasonalEvents: Array<SeasonalEvent> = [
   // 1. Specific Event: The Quints (Christmas Special)
@@ -32,6 +40,7 @@ export const seasonalEvents: Array<SeasonalEvent> = [
     waifu: {
       enabled: true,
       url: '/waifu/the-quints.png', // User's custom URL
+      alt: 'The five Nakano sisters peeking in from the corner',
       position: 'bottom-left',
       styles: {
         marginBottom: '0px',
@@ -45,7 +54,13 @@ export const seasonalEvents: Array<SeasonalEvent> = [
     },
   },
 
-  // 2. Broad Event: Winter Season
+  // 2. Other birthdays: nothing shows until there is art for the day.
+  // Put the picture in public/waifu, set its url and turn `enabled` on.
+  birthday('marin-kitagawa-birthday', 3, 5),
+  birthday('kaoruko-waguri-birthday', 7, 22),
+  birthday('mahiru-shiina-birthday', 12, 6),
+
+  // 3. Broad Event: Winter Season
   // Lower priority, covers a wider range
   {
     id: 'winter-season',

@@ -4,7 +4,7 @@ import { pichausApiBase } from '../../lib/photos'
 // PicHaus requires `Authorization: Bearer` on image downloads, so the browser
 // can't hit it directly. This route fetches with the server-side key and
 // caches the bytes: the API allows only 120 reads/min per account, and a
-// single PhotoMode visit can request ~120 thumbnails.
+// single visit to /photos can request ~120 thumbnails.
 
 const VARIANTS = new Set(['thumb', 'full'])
 const ID_RE = /^[A-Za-z0-9_-]{1,64}$/

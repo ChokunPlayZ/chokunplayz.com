@@ -1,13 +1,8 @@
-export function PhotoCredit({ className = '' }: { className?: string }) {
+export function PhotoCredit() {
   return (
-    <p className={`text-xs text-(--text-muted) ${className}`}>
+    <p className="photo-credit">
       Photo delivered by{' '}
-      <a
-        href="https://pic.haus/"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="font-medium underline underline-offset-2 hover:text-(--accent) transition-colors duration-200"
-      >
+      <a href="https://pic.haus/" target="_blank" rel="noopener noreferrer">
         Pic.Haus
       </a>
     </p>

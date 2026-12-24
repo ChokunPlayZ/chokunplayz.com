@@ -5,40 +5,29 @@ import {
   createRootRoute,
 } from '@tanstack/react-router'
 
-import { Preloader } from '../components/Preloader'
+import { FLOORS } from '../building/floors'
 import { ThemeProvider } from '../components/ThemeProvider'
 import appCss from '../styles.css?url'
 
 import { NotFound } from '../components/NotFound'
 import { SeasonalManager } from '../components/SeasonalManager'
 import { seasonalEvents } from '../data/seasonal'
-import type { SeasonalConfig} from '../data/seasonal';
+import type { SeasonalConfig } from '../data/seasonal'
+
+// The Japanese on the signs and in the drawings; asking for these characters
+// only keeps the font to a few kilobytes.
+const SIGN_TEXT = FLOORS.map((f) => f.ja).join('') + '昼夜替玉新刊らーめん'
+const GOOGLE_FONTS = 'https://fonts.googleapis.com/css2?display=swap'
+const FONT_STYLES = [
+  `${GOOGLE_FONTS}&family=Dela+Gothic+One&family=Klee+One:wght@400;600&family=Mali:wght@500;600`,
+  `${GOOGLE_FONTS}&family=Zen+Kaku+Gothic+New:wght@900&text=${encodeURIComponent(SIGN_TEXT)}`,
+]
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
-        <style
-          dangerouslySetInnerHTML={{
-            __html: `
-          :root { --bg-primary: #f0f9ff; }
-          [data-theme='dark'] { --bg-primary: #0f172a; }
-          #global-preloader {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            z-index: 9999;
-            background-color: var(--bg-primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-          }
-        `,
-          }}
-        />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -53,6 +42,19 @@ function RootDocument({ children }: { children: React.ReactNode }) {
                 }
               } catch (e) {}
             })();
+          `,
+          }}
+        />
+        {/* Added by script, so a slow font server never keeps the page blank */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+            ${JSON.stringify(FONT_STYLES)}.forEach(function(href) {
+              var link = document.createElement('link');
+              link.rel = 'stylesheet';
+              link.href = href;
+              document.head.appendChild(link);
+            });
           `,
           }}
         />
@@ -84,7 +86,6 @@ function RootComponent() {
   const { activeEvent } = Route.useLoaderData()
   return (
     <ThemeProvider>
-      <Preloader />
       <SeasonalManager initialConfig={activeEvent} />
       <Outlet />
     </ThemeProvider>
@@ -163,6 +164,12 @@ export const Route = createRootRoute({
       },
     ],
     links: [
+      { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+      {
+        rel: 'preconnect',
+        href: 'https://fonts.gstatic.com',
+        crossOrigin: 'anonymous',
+      },
       {
         rel: 'stylesheet',
         href: appCss,

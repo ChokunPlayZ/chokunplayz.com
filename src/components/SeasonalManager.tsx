@@ -1,3 +1,4 @@
+import { useLocation } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import Snowfall from 'react-snowfall'
 import { Copy, Save, X } from 'lucide-react'
@@ -5,7 +6,10 @@ import { seasonalEvents } from '../data/seasonal'
 import { WaifuCorner } from './WaifuCorner'
 
 import { useTheme } from './ThemeProvider'
-import type { SeasonalConfig} from '../data/seasonal';
+import type { SeasonalConfig } from '../data/seasonal'
+
+// The homepage has its own snow and corner, and nothing falls over the photos.
+const PAGES_WITHOUT_EFFECTS = ['/', '/photos']
 
 interface SeasonalManagerProps {
   initialConfig: SeasonalConfig | null
@@ -13,6 +17,7 @@ interface SeasonalManagerProps {
 
 export function SeasonalManager({ initialConfig }: SeasonalManagerProps) {
   const { theme } = useTheme()
+  const pathname = useLocation({ select: (l) => l.pathname })
   const [isClient, setIsClient] = useState(false)
   const [isEnabled, setIsEnabled] = useState(!!initialConfig)
   // Default to the first event if none active, just for editing purposes
@@ -72,13 +77,17 @@ export function SeasonalManager({ initialConfig }: SeasonalManagerProps) {
 
   if (!isClient) return null
 
+  // The admin panel previews its settings on every page.
+  const showEffects =
+    isEnabled && (isAdminOpen || !PAGES_WITHOUT_EFFECTS.includes(pathname))
+
   return (
     <>
       <div
         className="fixed inset-0 pointer-events-none z-100"
         style={{ zIndex: 100 }}
       >
-        {isEnabled && config.snow.enabled && (
+        {showEffects && config.snow.enabled && (
           <Snowfall
             color={theme === 'dark' ? '#ffffff' : '#aeb9cd'}
             snowflakeCount={config.snow.intensity}
@@ -91,7 +100,7 @@ export function SeasonalManager({ initialConfig }: SeasonalManagerProps) {
           />
         )}
 
-        {isEnabled && config.waifu.enabled && (
+        {showEffects && config.waifu.enabled && (
           <WaifuCorner
             url={config.waifu.url}
             position={config.waifu.position}

@@ -41,6 +41,28 @@ export const fallbackToProxy =
     if (!img.src.endsWith(proxy)) img.src = proxy
   }
 
+// `dateTaken` and `eventDate` are Unix timestamps in seconds. Dates are shown in
+// Chokun's time zone, so the server and every visitor see the same day.
+export const PHOTO_TIME_ZONE = 'Asia/Bangkok'
+
+export const formatPhotoDate = (timestamp: number) =>
+  new Date(timestamp * 1000).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: PHOTO_TIME_ZONE,
+  })
+
+export const toViewerPhoto = (photo: PichausPhoto) => ({
+  src: getPhotoUrl(photo),
+  preview: getPhotoThumbnailUrl(photo),
+  width: photo.width,
+  height: photo.height,
+  title: photo.album.title,
+  dateTaken: photo.dateTaken,
+  onError: fallbackToProxy(photo.id, 'full'),
+})
+
 // Server-only: this module is also imported by client components.
 export const pichausApiBase = () =>
   process.env.PICHAUS_API_URL ?? 'https://api.pichaus.app/api/external'
@@ -313,7 +335,7 @@ async function fetchRandomPhotos() {
     const responses = await Promise.all(
       batches.map((n) =>
         fetch(
-          `${pichausApiBase()}/photos/random?count=${n}&tag=${WEB_ALBUM_TAG}`,
+          `${pichausApiBase()}/photos/random?count=${n}&tag=${WEB_ALBUM_TAG}&visibility=all`,
           {
             headers: { Authorization: `Bearer ${apiKey}` },
           },
