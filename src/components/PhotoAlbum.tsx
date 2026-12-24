@@ -1,6 +1,7 @@
 import { JustifiedLayout } from '@immich/justified-layout-wasm'
 import { Link } from '@tanstack/react-router'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { averageColor, fadeIn } from '../lib/fadeIn'
 import {
   fallbackToProxy,
   formatPhotoDate,
@@ -63,11 +64,18 @@ function PhotoGrid({
               key={photo.id}
               type="button"
               className="shot"
-              style={{ top, left, width: w, height }}
+              style={{
+                top,
+                left,
+                width: w,
+                height,
+                backgroundColor: averageColor(photo.blurhash),
+              }}
               aria-label={`Photo ${i + 1}, open larger`}
               onClick={() => onOpen(photo)}
             >
               <img
+                ref={fadeIn}
                 src={getPhotoThumbnailUrl(photo)}
                 onError={fallbackToProxy(photo.id, 'thumb')}
                 alt=""

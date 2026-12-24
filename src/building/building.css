@@ -1,6 +1,6 @@
 /*
  * The homepage building. `building.ts` measures this layout and stands the
- * drawings up inside the empty .open, .city, .shaft and .earth elements.
+ * drawings up inside the empty .open, .sky, .city, .shaft and .earth elements.
  */
 .building {
   --bw: 960px;
@@ -23,6 +23,16 @@
     width: 100%;
     height: 100%;
     max-width: none;
+  }
+
+  .sky {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    overflow: clip;
+    z-index: -3;
+    pointer-events: none;
   }
 
   /* the neighbours: flat fronts standing in the same perspective */
@@ -833,6 +843,10 @@
     height: 26px;
     display: flex;
     z-index: 1;
+  }
+  /* no snow in mid-air: it waits for the roof to be drawn */
+  &:not(.up) .roof-snow {
+    visibility: hidden;
   }
   .roof-snow .snow {
     position: relative;

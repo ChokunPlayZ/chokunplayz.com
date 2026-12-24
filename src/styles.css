@@ -232,6 +232,14 @@ dialog::backdrop {
   outline-offset: -4px;
 }
 
+/* set by fadeIn() while a picture is on its way */
+img {
+  transition: opacity 0.35s ease-out;
+}
+img.loading {
+  opacity: 0;
+}
+
 .rails-wall {
   background: var(--dots);
   border-bottom: 2.5px solid var(--ink);
@@ -565,7 +573,41 @@ dialog::backdrop {
   }
 }
 
+/* ============================================================
+   CHANGING PAGES: the old page fades to paper, the new one rises out of it
+   ============================================================ */
+
+::view-transition {
+  background: var(--paper);
+}
+::view-transition-old(root) {
+  animation: page-out 0.12s ease-in both;
+}
+::view-transition-new(root) {
+  animation: page-in 0.28s ease-out 0.1s both;
+}
+/* the day and night switch is on every page, so it holds still */
+.theme-toggle {
+  view-transition-name: day-night;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
   *,
   *::before,
   *::after {

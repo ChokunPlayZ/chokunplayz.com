@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router'
+import { fadeIn } from '../lib/fadeIn'
 import {
   PHOTO_TIME_ZONE,
   fallbackToProxy,
@@ -50,6 +51,7 @@ function AlbumLine({ album }: { album: PichausAlbum }) {
         <span className="cover">
           {cover && (
             <img
+              ref={fadeIn}
               src={getPhotoThumbnailUrl(cover)}
               onError={fallbackToProxy(cover.id, 'thumb')}
               width={cover.width || undefined}

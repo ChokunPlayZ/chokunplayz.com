@@ -1,11 +1,17 @@
 import { useEffect, useRef } from 'react'
 import { useTheme } from './ThemeProvider'
 import type { RoomName } from '@/building/rooms'
-import { cameraDrawing, drawRoom, drawWithFonts } from '@/building/picture'
+import {
+  arrive,
+  cameraDrawing,
+  drawRoom,
+  drawWithFonts,
+} from '@/building/picture'
 
 /** One room of the building as a still drawing across the top of a page. */
 export function RoomPicture({ room }: { room: RoomName }) {
   const ref = useRef<HTMLCanvasElement>(null)
+  const drawn = useRef(false)
   const { theme } = useTheme()
 
   useEffect(() => {
@@ -14,7 +20,8 @@ export function RoomPicture({ room }: { room: RoomName }) {
     let camera: HTMLImageElement | undefined
     let ready = false
     const draw = () => {
-      ready = true
+      if (!drawn.current) arrive(canvas)
+      drawn.current = ready = true
       const night = document.documentElement.dataset.theme === 'dark'
       drawRoom(canvas, room, night, camera)
     }

@@ -364,6 +364,7 @@ export function Building({
       ref={root}
       className={event?.waifu.enabled ? 'building party' : 'building'}
     >
+      <div className="sky" aria-hidden="true" />
       <div className="city" aria-hidden="true" />
       <ThemeToggle />
       <main className="plot">

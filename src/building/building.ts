@@ -12,8 +12,9 @@ import {
   rng,
   themes,
 } from './ink'
-import { cameraDrawing, drawWithFonts } from './picture'
+import { arrive, cameraDrawing, drawWithFonts } from './picture'
 import { DEPTH, furnish } from './rooms'
+import { drawSky } from './sky'
 import type { FloorId } from './floors'
 import type { IconKind } from './icons'
 import type { Face, Fill, Point, Theme } from './ink'
@@ -190,6 +191,9 @@ export function mountBuilding(
   let shaft: Shaft | null = null
   let city: { key: string; group: HTMLElement } | null = null
   let cityShown = false
+  let sky: { key: string; el: HTMLElement; h: number } | null = null
+  /** New drawings fade in, except when day turns to night: that is one switch. */
+  let fade = true
   let vh = innerHeight
   let night = isNight()
   let ready = false
@@ -222,6 +226,7 @@ export function mountBuilding(
     s.groups = []
     s.front?.el.remove()
     s.front = undefined
+    s.open.style.opacity = ''
     queue = queue.filter((job) => job.stage !== s)
     s.el.classList.remove('near')
   }
@@ -304,6 +309,7 @@ export function mountBuilding(
     cssVar('--ry', 16 * u - 13 + 'px')
     drawIcons()
     buildEarth()
+    buildSky()
     buildCity()
     buildShaft()
     current = ''
@@ -335,6 +341,7 @@ export function mountBuilding(
     const [shell, furniture] = [div('g'), div('g')]
     s.groups = [shell, furniture]
     s.open.append(shell, furniture)
+    if (fade) s.open.style.opacity = '0'
     /* fronts come into view first */
     if (!s.bare) add(() => drawFront(s))
     add(() => {
@@ -434,6 +441,12 @@ export function mountBuilding(
           p.style.transform = `translate3d(${ex + (x0 - ex) / f}px,${ey + (y0 - ey) / f}px,${-layer.z * u}px) scale(${1 / f})`
           furniture.append(p)
         })
+      add(() => {
+        if (s.open.style.opacity !== '0') return
+        s.open.style.opacity = ''
+        arrive(s.open)
+        if (s.room === 'roof') root.classList.add('up')
+      })
     })
   }
 
@@ -459,6 +472,7 @@ export function mountBuilding(
     clip.append(face)
     el.append(clip, sill(s.ow, s.wall, geo.ex - s.ox, t))
     s.el.append(el)
+    if (fade) arrive(el)
     s.front = { el, face }
     frame()
   }
@@ -501,6 +515,7 @@ export function mountBuilding(
     for (const box of $$('.ic')) {
       const key = [box.clientWidth, night, dpr].join()
       if (box.dataset.drawn === key || !box.clientWidth) continue
+      if (!box.dataset.drawn) arrive(box)
       box.dataset.drawn = key
       const c = paintOn(box.clientWidth, box.clientHeight, dpr, (x) =>
         drawIcon(
@@ -536,6 +551,7 @@ export function mountBuilding(
     const W = w / u
     const key = [w, H | 0, night, dpr, vh].join()
     if (shaft?.key === key) return
+    if (!shaft) arrive(el)
 
     const open = div('open')
     const group = div('g')
@@ -784,6 +800,38 @@ export function mountBuilding(
     })} var(--paper)`
   }
 
+  /** Everything above the roofs, as one flat picture that lags behind the scroll. */
+  function buildSky() {
+    const el = $('.sky')
+    const hello = boxOf($('.hello'))
+    const read = boxOf($('.read'))
+    const top = boxOf($('.hello h1')).y
+    const text = {
+      x: hello.x,
+      y: top,
+      w: hello.w,
+      h: read.y + read.h - top,
+    }
+    const w = innerWidth
+    const h = Math.round(geo.floors.y)
+    const key = [w, h, Object.values(text).map(Math.round), night, dpr].join()
+    el.style.height = h + 'px'
+    if (sky?.key === key) return
+    if (!sky) arrive(el)
+    const picture = piece(w, h, dpr, (x) =>
+      drawSky(x, night ? themes.dim : themes.pale, {
+        w,
+        h,
+        night,
+        phone: geo.phone,
+        text,
+        R: rng('sky'),
+      }),
+    )
+    el.replaceChildren(picture)
+    sky = { key, el: picture, h }
+  }
+
   /** The neighbours: a few fronts with repeating windows, in the same perspective. */
   function buildCity() {
     const el = $('.city')
@@ -795,6 +843,7 @@ export function mountBuilding(
     const key = [innerWidth, base | 0, ground | 0, night, dpr].join()
     el.style.height = ground + 'px'
     if (city?.key === key) return
+    if (!city) arrive(el)
     const t = night ? themes.dim : themes.pale
     const group = div('g')
     el.replaceChildren(group)
@@ -961,6 +1010,8 @@ export function mountBuilding(
       const m = eyeAt(geo.ex - s.ox, still ? restingEye(s) : eye - s.oy)
       for (const g of s.groups) set(g, 'transform', m)
     }
+    if (sky && sy < sky.h)
+      set(sky.el, 'transform', `translateY(${still ? 0 : sy * 0.3}px)`)
     if (city && cityShown) set(city.group, 'transform', eyeAt(geo.ex, eye))
     peek(sy)
     if (shaft && sy + vh > shaft.box.y) {
@@ -1000,8 +1051,13 @@ export function mountBuilding(
     const start = performance.now()
     const onScreen = ({ stage: s }: { stage: Stage }) =>
       s.top < scrollY + vh && s.top + s.h > scrollY
+    /* the roof stands in the open; rooms may still hide behind their fronts */
+    const next = () => {
+      const open = queue.findIndex((job) => job.stage.bare && onScreen(job))
+      return Math.max(0, open < 0 ? queue.findIndex(onScreen) : open)
+    }
     do {
-      const job = queue.splice(Math.max(0, queue.findIndex(onScreen)), 1)[0] as
+      const job = queue.splice(next(), 1)[0] as
         | (typeof queue)[number]
         | undefined
       job?.draw()
@@ -1056,7 +1112,9 @@ export function mountBuilding(
   sizes.observe($('#roof'))
   const theme = new MutationObserver(() => {
     if (!ready || isNight() === night) return
+    fade = false
     relayout(1e4)
+    fade = true
     if (!night || reduce.matches) return
     /* the lamps come on one floor after the other */
     stages
@@ -1117,5 +1175,7 @@ export function mountBuilding(
     stages.forEach(wipe)
     $('.shaft').replaceChildren()
     $('.city').replaceChildren()
+    $('.sky').replaceChildren()
+    root.classList.remove('up')
   }
 }

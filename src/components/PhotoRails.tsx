@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { averageColor, fadeIn } from '../lib/fadeIn'
 import {
   fallbackToProxy,
   getPhotoThumbnailUrl,
@@ -150,7 +151,12 @@ export function PhotoRails({ photos }: { photos: Array<PichausPhoto> }) {
                       key={`${copy}-${photo.id}`}
                       type="button"
                       className="shot"
-                      style={{ '--k': k % 8 } as React.CSSProperties}
+                      style={
+                        {
+                          '--k': k % 8,
+                          backgroundColor: averageColor(photo.blurhash),
+                        } as React.CSSProperties
+                      }
                       /* the copies only fill the loop */
                       tabIndex={copy ? -1 : undefined}
                       aria-hidden={copy ? true : undefined}
@@ -158,6 +164,7 @@ export function PhotoRails({ photos }: { photos: Array<PichausPhoto> }) {
                       onClick={() => setOpen(photo)}
                     >
                       <img
+                        ref={fadeIn}
                         src={getPhotoThumbnailUrl(photo)}
                         onError={fallbackToProxy(photo.id, 'thumb')}
                         style={{ width: aspectOf(photo) * size.row }}

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { PhotoViewer } from '../PhotoViewer'
+import { fadeIn } from '@/lib/fadeIn'
 
 const RAMEN = {
   src: '/building/ramen.webp',
@@ -21,6 +22,7 @@ export function StudioPrint() {
         onClick={() => setOpen(true)}
       >
         <img
+          ref={fadeIn}
           src={RAMEN.src}
           width={RAMEN.width}
           height={RAMEN.height}

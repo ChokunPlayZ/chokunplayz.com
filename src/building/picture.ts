@@ -18,6 +18,15 @@ async function loadFonts(): Promise<boolean> {
   }
 }
 
+/** Lets a finished drawing fade in instead of popping up. */
+export function arrive(el: HTMLElement) {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return
+  el.animate([{ opacity: 0 }, { opacity: 1 }], {
+    duration: 320,
+    easing: 'ease-out',
+  })
+}
+
 /** Calls `draw` with the fonts ready, or once now and again when they come in late. */
 export function drawWithFonts(draw: () => void, signal: AbortSignal) {
   let done = false
