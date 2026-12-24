@@ -4,7 +4,7 @@ import { profile } from '@/data/site'
 
 const TYPE_MS = 72
 const ERASE_MS = 34
-/** The title the typing comes to rest on. It links to the photos. */
+/** The title each round ends on. It links to the photos. */
 const REST_TITLE = 'Photographer'
 
 function Title({ title }: { title: string }) {
@@ -18,8 +18,8 @@ function Title({ title }: { title: string }) {
 }
 
 /**
- * Types every title once, then rests on Photographer. All titles are laid out
- * up front and uncovered letter by letter with transforms, so typing never
+ * Types the titles in turn for as long as it's on screen. All titles are laid
+ * out up front and uncovered letter by letter with transforms, so typing never
  * causes layout.
  */
 export function Typing() {
@@ -122,11 +122,14 @@ export function Typing() {
         ...words.map((_, i) => i).filter((i) => i !== rest),
         ...(rest < 0 ? [] : [rest]),
       ]
-      for (const i of order) {
-        await type(words[i])
-        await blink()
-        if (i !== order[order.length - 1]) await type(words[i], true)
-      }
+      while (order.length)
+        for (const i of order) {
+          await type(words[i])
+          // don't erase the link while someone is about to use it
+          do await blink()
+          while (words[i].word.matches(':hover, :focus-within'))
+          await type(words[i], true)
+        }
     }
     // Cancelling the animations on unmount rejects `finished`; that's the exit.
     run().catch(() => {})
