@@ -54,7 +54,7 @@
   /* ---------- roof ---------- */
   .roof {
     position: relative;
-    min-height: clamp(560px, calc(100svh - 230px), 700px);
+    min-height: clamp(600px, calc(100svh - 190px), 750px);
   }
   .roof .stage {
     position: absolute;
@@ -71,7 +71,7 @@
     z-index: 2;
     width: 420px;
     margin-left: -150px;
-    padding-top: clamp(48px, 11vh, 120px);
+    padding-top: clamp(80px, 16vh, 168px);
   }
   .hello h1 {
     font-size: 32px;
@@ -1040,7 +1040,7 @@
     .hello {
       width: auto;
       /* clear of the day and night switch */
-      padding-top: 72px;
+      padding-top: 96px;
     }
     .hello h1 {
       font-size: 24px;
