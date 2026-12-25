@@ -1,4 +1,8 @@
+/** A day that repaints the whole site. The drawings are in src/building/party.ts. */
+export type DayLook = 'birthday' | 'itsuki'
+
 export interface SeasonalEvent {
+  /** Also previews the event on any day: ckl.moe/?day=itsuki */
   id: string
   schedule: {
     startMonth: number
@@ -17,6 +21,9 @@ export interface SeasonalEvent {
     enabled: boolean
     intensity: number
   }
+  look?: DayLook
+  /** One line under the greeting. */
+  note?: string
 }
 
 const birthday = (id: string, month: number, day: number): SeasonalEvent => ({
@@ -27,10 +34,10 @@ const birthday = (id: string, month: number, day: number): SeasonalEvent => ({
 })
 
 export const seasonalEvents: Array<SeasonalEvent> = [
-  // 1. Specific Event: The Quints (Christmas Special)
+  // 1. Itsuki's day: the whole site is hers
   // Higher priority because it appears first
   {
-    id: 'the-quints-birthday',
+    id: 'itsuki',
     schedule: {
       startMonth: 5,
       startDay: 6,
@@ -39,8 +46,8 @@ export const seasonalEvents: Array<SeasonalEvent> = [
     },
     waifu: {
       enabled: true,
-      url: '/waifu/the-quints.png', // User's custom URL
-      alt: 'The five Nakano sisters peeking in from the corner',
+      url: '/waifu/itsuki.webp',
+      alt: 'Itsuki Nakano peeking in from the corner',
       position: 'bottom-left',
       styles: {
         marginBottom: '0px',
@@ -50,8 +57,17 @@ export const seasonalEvents: Array<SeasonalEvent> = [
     },
     snow: {
       enabled: false,
-      intensity: 0, // More intense snow for the special day
+      intensity: 0,
     },
+    look: 'itsuki',
+    note: "Happy birthday, Itsuki! The whole building is yours today, and so are the meat buns.",
+  },
+
+  // My own birthday
+  {
+    ...birthday('birthday', 6, 22),
+    look: 'birthday',
+    note: "It's my birthday today! Have some cake.",
   },
 
   // 2. Other birthdays: nothing shows until there is art for the day.

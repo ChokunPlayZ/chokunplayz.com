@@ -1,4 +1,6 @@
+import { CLIP, drawBun, starPath } from './party'
 import type { Theme } from './ink'
+import type { DayLook } from '@/data/seasonal'
 
 export interface SkyPlan {
   w: number
@@ -8,6 +10,7 @@ export interface SkyPlan {
   /** The greeting. The sky stays quiet behind it. */
   text: { x: number; y: number; w: number; h: number }
   R: () => number
+  look?: DayLook
 }
 
 const smooth = (a: number, b: number, v: number) => {
@@ -108,6 +111,46 @@ function cloud(
   x.stroke()
 }
 
+/** On Itsuki's day the clouds are meat buns. */
+function bunCloud(
+  x: CanvasRenderingContext2D,
+  t: Theme,
+  _R: () => number,
+  cx: number,
+  foot: number,
+  _cw: number,
+  ch: number,
+) {
+  drawBun(x, t, cx, foot, ch * 1.45, 1.3)
+  x.lineWidth = 1.2
+  x.beginPath()
+  for (const i of [-1, 0, 1])
+    for (let k = 0; k <= 10; k++) {
+      const px = cx + ch * (i * 0.2 + Math.sin(k * 0.75 + i) * 0.035)
+      const py = foot - ch * (1.14 + (i ? 0 : 0.06) + k * 0.028)
+      if (k) x.lineTo(px, py)
+      else x.moveTo(px, py)
+    }
+  x.stroke()
+}
+
+/** Star clips where the birds would be. */
+function clips(
+  x: CanvasRenderingContext2D,
+  t: Theme,
+  at: Array<[number, number, number]>,
+) {
+  x.fillStyle = CLIP
+  x.strokeStyle = t.ink
+  x.lineWidth = 1.4
+  x.lineJoin = 'round'
+  at.forEach(([sx, sy, s], i) => {
+    starPath(x, sx, sy, s * 1.2, i * 0.3 - 0.2)
+    x.fill()
+    x.stroke()
+  })
+}
+
 function birds(
   x: CanvasRenderingContext2D,
   t: Theme,
@@ -155,9 +198,9 @@ function moon(
 }
 
 function stars(x: CanvasRenderingContext2D, t: Theme, plan: SkyPlan) {
-  const { w, h, text, R } = plan
+  const { w, h, text, R, look } = plan
   const count = Math.max(80, Math.round((w * h) / 9000))
-  x.fillStyle = t.spot
+  x.fillStyle = look === 'itsuki' ? CLIP : t.spot
   for (let i = 0; i < count; i++) {
     const sx = R() * w
     const sy = R() ** 1.3 * h * 0.85
@@ -170,7 +213,8 @@ function stars(x: CanvasRenderingContext2D, t: Theme, plan: SkyPlan) {
     if (inText) continue
     x.globalAlpha = 0.45 + R() * 0.55
     x.beginPath()
-    if (big) {
+    if (big && look === 'itsuki') starPath(x, sx, sy, 5 + R() * 3, R())
+    else if (big) {
       const s = 3.5 + R() * 2.5
       for (let k = 0; k < 8; k++) {
         const a = (k * Math.PI) / 4
@@ -189,7 +233,9 @@ export function drawSky(
   t: Theme,
   plan: SkyPlan,
 ): void {
-  const { w, h, night, phone, text, R } = plan
+  const { w, h, night, phone, text, R, look } = plan
+  const puff = look === 'itsuki' ? bunCloud : cloud
+  const flock = look === 'itsuki' ? clips : birds
   tone(x, t, plan)
   const right = text.x + text.w
   const below = text.y + text.h
@@ -198,12 +244,12 @@ export function drawSky(
     if (night) {
       stars(x, t, plan)
       moon(x, t, w * 0.82, below - 26, 21)
-      cloud(x, t, R, w * 0.2, 62, 120, 34)
+      puff(x, t, R, w * 0.2, 62, 120, 34)
       return
     }
-    cloud(x, t, R, w * 0.24, 66, 150, 46)
-    cloud(x, t, R, w * 0.8, below + 8, 132, 44)
-    birds(x, t, [
+    puff(x, t, R, w * 0.24, 66, 150, 46)
+    puff(x, t, R, w * 0.8, below + 8, 132, 44)
+    flock(x, t, [
       [w * 0.52, below + 2, 7],
       [w * 0.58, below - 10, 5],
     ])
@@ -213,15 +259,18 @@ export function drawSky(
   if (night) {
     stars(x, t, plan)
     moon(x, t, right + open * 0.66, h * 0.24, 40)
-    cloud(x, t, R, right + open * 0.36, h * 0.3, 210, 52)
-    cloud(x, t, R, w - 60, h * 0.5, 260, 60)
+    puff(x, t, R, right + open * 0.36, h * 0.3, 210, 52)
+    puff(x, t, R, w - 60, h * 0.5, 260, 60)
     return
   }
-  cloud(x, t, R, right + open * 0.27, h * 0.3, 300, 104)
-  cloud(x, t, R, right + open * 0.72, h * 0.2, 190, 58)
-  cloud(x, t, R, w - 50, h * 0.5, 330, 120)
-  cloud(x, t, R, Math.max(20, text.x * 0.35), h * 0.72, 230, 76)
-  birds(x, t, [
+  /* on a tablet the greeting comes close */
+  puff(x, t, R, right + Math.max(open * 0.27, 215), h * 0.3, 300, 104)
+  puff(x, t, R, right + open * 0.72, h * 0.2, 190, 58)
+  puff(x, t, R, w - 50, h * 0.5, 330, 120)
+  /* under the greeting, however long it is today */
+  const low = Math.max(h * 0.72, below + 88)
+  puff(x, t, R, Math.max(20, text.x * 0.35), low, 230, 76)
+  flock(x, t, [
     [right + open * 0.5, h * 0.17, 11],
     [right + open * 0.535, h * 0.135, 8],
     [right + open * 0.47, h * 0.125, 7],

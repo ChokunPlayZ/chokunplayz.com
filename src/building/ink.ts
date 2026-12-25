@@ -1,5 +1,7 @@
 /* The ink engine: one eye, one picture plane, centimetres in, ink out. */
 
+import type { DayLook } from '@/data/seasonal'
+
 /** `[x, y]`, `[x, y, z]`, or the four numbers of a segment or rectangle. */
 export type Point = Array<number>
 /** `[x0, x1, y0, y1, z0, z1]` */
@@ -167,8 +169,57 @@ function theme(
     },
   }
 }
+/** The birthday the site is dressed for, if any. Set on <html> in __root.tsx. */
+export const dayLook = () =>
+  document.documentElement.dataset.look as DayLook | undefined
 export function prepareThemes() {
   dpr = Math.min(devicePixelRatio || 1, innerWidth < 1140 ? 1.5 : 1.75)
+  if (dayLook() === 'itsuki') {
+    /* the same five, in the red of her hair */
+    themes = {
+      day: theme(
+        '#ffffff',
+        '#10141c',
+        '#f0524f',
+        '#ffffff',
+        '#ffe7e4',
+        '#b3201f',
+      ),
+      out: theme(
+        '#2b0f17',
+        '#fdebe8',
+        '#ff948c',
+        '#2b0f17',
+        '#451c27',
+        '#ff948c',
+      ),
+      lit: theme(
+        '#ff948c',
+        '#2b0f17',
+        '#fff5f3',
+        '#fff5f3',
+        '#ffc8c2',
+        '#2b0f17',
+      ),
+      pale: theme(
+        '#ffffff',
+        '#bba6a6',
+        '#f0524f',
+        '#ffffff',
+        '#fff3f1',
+        '#b3201f',
+      ),
+      dim: theme(
+        '#2b0f17',
+        '#8a646d',
+        '#ff948c',
+        '#2b0f17',
+        '#451c27',
+        '#ff948c',
+      ),
+    }
+    return
+  }
   themes = {
     day: theme(
       '#ffffff',

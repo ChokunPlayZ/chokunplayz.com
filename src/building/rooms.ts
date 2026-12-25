@@ -1,5 +1,7 @@
-import { L, NIL, Pen, hull } from './ink'
+import { L, NIL, Pen, dayLook, hull } from './ink'
+import { bunting, dressTower, gift, hangBunting, treat } from './party'
 import type { Fill, Point, Random, Scene, View } from './ink'
+import type { DayLook } from '@/data/seasonal'
 
 export type RoomName =
   | 'roof'
@@ -27,6 +29,8 @@ export interface RoomSize {
   ) => { x: number; w: number; y: number; h: number } | undefined
   /** The picture of the camera on the studio's tripod. */
   camera?: HTMLImageElement
+  /** The birthday to decorate for. */
+  look?: DayLook
   /** Roof only: where the building starts, and how wide the lift shaft is. */
   x0?: number
   shaft?: number
@@ -545,7 +549,7 @@ function plant(S: Scene, x: number, z: number, h = 70) {
 
 const ROOMS = {
   about(S: Scene, c: RoomSize) {
-    const { W, H, D, R, phone } = c
+    const { W, H, D, R, phone, look } = c
     const sx = phone ? W * 0.57 : W * 0.71
     S.back((v) => {
       shell(v, W, H, D, { planks: 14 })
@@ -766,6 +770,12 @@ const ROOMS = {
       })
       S.cyl(dx + 165, 72, 82, 4, 9, { f: 's', t: 'k' })
     }
+    if (look) treat(S, look, dx + (phone ? 146 : dw - 14), 72, 92, 0.85)
+    if (look === 'birthday') {
+      const [gx, gz] = phone ? [sx + 70, 96] : [dx + 12, 82]
+      gift(S, gx, 0, gz, 34, 26, 's')
+      gift(S, gx + 6, 26, gz + 4, 22, 16, 'w')
+    }
     S.box(dx + dw - 46, 12, 70, 38, 50, 42, {
       ns: 1,
       f: 'p',
@@ -887,7 +897,7 @@ const ROOMS = {
       }
   },
   classroom(S: Scene, c: RoomSize, half?: boolean) {
-    const { W, H, D } = c
+    const { W, H, D, look, phone } = c
     S.back((v) => {
       shell(v, W, H, D, { planks: 11, right: 'a' })
       const P = v.front(D, 14, Math.min(178, H - 14))
@@ -895,6 +905,14 @@ const ROOMS = {
       P.rect(3, 3, W - 34, 78, 'k', L.f, 'paper')
       P.rect(0, 84, W - 28, 3.4, 'w', L.m)
       P.segs([[W - 60, 84, W - 48, 84]], 3, 'paper')
+      if (look)
+        P.text(
+          look === 'itsuki' ? '祝 五月' : 'Happy birthday!',
+          (W - 28) / 2,
+          phone ? 58 : 38,
+          (look === 'itsuki' ? 26 : Math.min(18, W * 0.07)) * v.u,
+          { fill: 'paper' },
+        )
       /* windows down the right wall, light on the floor */
       const B = v.side(W, 0, 0)
       const wh = Math.min(104, H - 98)
@@ -1108,7 +1126,7 @@ const ROOMS = {
   },
   /* a roll of white paper from the ceiling, my camera on its tripod in front of it, lights around */
   studio(S: Scene, c: RoomSize) {
-    const { W, H, D, phone, camera } = c,
+    const { W, H, D, phone, camera, look } = c,
       cx = W * (phone ? 0.68 : 0.62),
       bw = phone ? W * 0.5 : W * 0.4,
       bx = cx - bw / 2,
@@ -1170,6 +1188,8 @@ const ROOMS = {
       )
       v.front(r, X + 2, bh + 8).rect(0, 0, bw + 24, 8, 'p', L.c)
     })
+    /* today's model, waiting in front of the backdrop */
+    if (look) treat(S, look, bx + bw * 0.12, 0, 62, 1.5)
     /* the tripod with the camera; drawn larger than life, like everything a manga is fond of */
     const z = 58,
       size = phone ? 78 : 84,
@@ -1413,7 +1433,7 @@ const ROOMS = {
       })
   },
   lobby(S: Scene, c: RoomSize) {
-    const { W, H, D, phone, el } = c,
+    const { W, H, D, phone, el, look } = c,
       q = phone ? undefined : el('.post'),
       x0 = phone ? 4 : 12,
       w = phone ? W - 8 : Math.min(196, (q ? q.x : W) - 26),
@@ -1598,6 +1618,8 @@ const ROOMS = {
         )
     }
     bowl(X(0.42), phone ? 1.25 : 1.15)
+    if (look)
+      treat(S, look, X(phone ? 0.13 : 0.16), ch, cz + 17, phone ? 0.9 : 1)
     S.cyl(X(0.72), ch, cz + 16, 3.4, 13, { f: 'k', t: 's' })
     S.cyl(X(0.79), ch, cz + 16, 3, 10, { f: 'p', t: 'k' })
     S.cyl(X(0.9), ch, cz + 18, 5, 12, { f: 'w', t: 'k' })
@@ -1622,7 +1644,7 @@ const ROOMS = {
     )
     S.free(x0, ny - nh, 60, w, nh, 3, (v, x) => {
       const P = v.front(60, x, ny)
-      ;[...'らーめん'].forEach((k, i) => {
+      ;[...(look === 'itsuki' ? 'にくまん' : 'らーめん')].forEach((k, i) => {
         const a = i * nw,
           s = i % 2 ? 2 : 0
         P.poly(
@@ -1863,7 +1885,10 @@ function terraceScene(S: Scene, { W }: RoomSize) {
       1.1,
     )
 }
-function roofScene(S: Scene, { W, D: RD, phone, x0 = 0, shaft = 0 }: RoomSize) {
+function roofScene(
+  S: Scene,
+  { W, D: RD, phone, x0 = 0, shaft = 0, look }: RoomSize,
+) {
   S.back((v) => {
     v.pl(
       [
@@ -2059,8 +2084,17 @@ function roofScene(S: Scene, { W, D: RD, phone, x0 = 0, shaft = 0 }: RoomSize) {
         }
       },
     })
-    S.cyl(cx, ph + 5 + h, cz, r + 3, r * 0.42, { r2: 3, f: 'k', t: 'w' })
-    S.cyl(cx, ph + 5 + h + r * 0.42, cz, 3, 5, { f: 'w', t: 'w' })
+    /* on a birthday the roof of the tank is a party hat */
+    const cone = r * (look === 'birthday' ? 0.95 : 0.42),
+      peak = ph + 5 + h + cone
+    S.cyl(cx, ph + 5 + h, cz, r + 3, cone, {
+      r2: 3,
+      f: look ? 's' : 'k',
+      t: 'w',
+    })
+    if (look)
+      dressTower(S, look, { x: cx, z: cz, r, y: ph + 5, top: ph + 5 + h, peak })
+    else S.cyl(cx, peak, cz, 3, 5, { f: 'w', t: 'w' })
     const lx = cx - r * 0.5,
       lz = cz - r * 1.02
     for (const d of [0, 9])
@@ -2093,7 +2127,13 @@ function roofScene(S: Scene, { W, D: RD, phone, x0 = 0, shaft = 0 }: RoomSize) {
       3,
       { hollow: 1 },
     )
-    S.box(W * 0.36, 0, 30, 40, 10, 34, { f: 'p', s: 'c', t: 'x' })
+    if (!look) S.box(W * 0.36, 0, 30, 40, 10, 34, { f: 'p', s: 'c', t: 'x' })
+    else {
+      /* clear of the guest in the corner */
+      treat(S, look, W * 0.39, 0, 50, 1.7)
+      bunting(S, look, [8, 78], [W * 0.6, 128], 206, 12)
+      bunting(S, look, [W * 0.6, 128], [W - 6, 78], 206, 10)
+    }
   } else {
     const sw = shaft,
       wide = W > 430,
@@ -2143,6 +2183,11 @@ function roofScene(S: Scene, { W, D: RD, phone, x0 = 0, shaft = 0 }: RoomSize) {
       { hollow: 1 },
     )
     aerial(x0 + 12, 205, 150)
+    if (look) {
+      treat(S, look, x0 + 165, 0, 62, 1.9)
+      bunting(S, look, [x0 + 12, 142], [tx, 150], 206, 20)
+      bunting(S, look, [tx, 150], [W - sw * 0.4, 132], 206, 16)
+    }
     /* skylight over the stairs, two vents */
     S.box(x0 + 70, 0, 40, 54, 3, 46, { f: 'd', s: 'k', ns: 1 })
     S.box(x0 + 74, 3, 44, 46, 14, 38, { f: 'p', s: 'c', t: 'x', ns: 1 })
@@ -2167,7 +2212,11 @@ function roofScene(S: Scene, { W, D: RD, phone, x0 = 0, shaft = 0 }: RoomSize) {
 }
 
 export function furnish(room: RoomName, S: Scene, size: RoomSize) {
-  if (room === 'roof') roofScene(S, size)
-  else if (room === 'terrace') terraceScene(S, size)
-  else ROOMS[room](S, size)
+  const dressed = { ...size, look: dayLook() }
+  if (room === 'roof') roofScene(S, dressed)
+  else if (room === 'terrace') terraceScene(S, dressed)
+  else {
+    ROOMS[room](S, dressed)
+    if (dressed.look) hangBunting(S, dressed.look, size.W, size.H)
+  }
 }

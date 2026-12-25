@@ -72,6 +72,25 @@
   color-scheme: dark;
 }
 
+/* Itsuki's day: the red of her hair in place of the blue */
+[data-look='itsuki'] {
+  --spot: #f0524f;
+  --spot2: #f8736d;
+  --link: #b3201f;
+  --tint: #ffe7e4;
+}
+[data-look='itsuki'][data-theme='dark'] {
+  --paper: #2b0f17;
+  --ink: #fff5f3;
+  --spot: #ff948c;
+  --spot2: #ff948c;
+  --link: #ff948c;
+  --on: #2b0f17;
+  --board: #451c27;
+  --soft: #ffc8c2;
+  --tint: #451c27;
+}
+
 /* ============================================================
    BASE
    ============================================================ */

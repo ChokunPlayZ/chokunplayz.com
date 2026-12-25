@@ -3,6 +3,7 @@ import {
   Outlet,
   Scripts,
   createRootRoute,
+  retainSearchParams,
 } from '@tanstack/react-router'
 
 import { FLOORS } from '../building/floors'
@@ -17,7 +18,8 @@ import type { SeasonalConfig } from '../data/seasonal'
 // The Japanese on the signs and in the drawings; asking for these characters
 // only keeps the font to a few kilobytes.
 const SIGN_TEXT =
-  FLOORS.map((f) => f.ja).join('') + '昼夜替玉新刊らーめん済申込書印本気？'
+  FLOORS.map((f) => f.ja).join('') +
+  '昼夜替玉新刊らーめんにくま祝五月済申込書印本気？'
 const GOOGLE_FONTS = 'https://fonts.googleapis.com/css2?display=swap'
 const FONT_STYLES = [
   `${GOOGLE_FONTS}&family=Dela+Gothic+One&family=Klee+One:wght@400;600&family=Mali:wght@500;600`,
@@ -25,8 +27,11 @@ const FONT_STYLES = [
 ]
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+  const look = Route.useMatch({
+    select: (m) => m.loaderData?.activeEvent?.look,
+  })
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-look={look} suppressHydrationWarning>
       <head>
         <HeadContent />
         <script
@@ -94,10 +99,21 @@ function RootComponent() {
 }
 
 export const Route = createRootRoute({
-  loader: (): { activeEvent: SeasonalConfig | null } => {
-    const now = new Date()
-    const currentMonth = now.getMonth() + 1 // 1-12
-    const currentDay = now.getDate()
+  // ?day=itsuki shows that day's site on any date, and stays on while browsing
+  validateSearch: (search: Record<string, unknown>): { day?: string } =>
+    seasonalEvents.some((event) => event.id === search.day)
+      ? { day: search.day as string }
+      : {},
+  search: { middlewares: [retainSearchParams(['day'])] },
+  loaderDeps: ({ search }) => ({ day: search.day }),
+  loader: ({ deps }): { activeEvent: SeasonalConfig | null } => {
+    const preview = seasonalEvents.find((event) => event.id === deps.day)
+    if (preview) return { activeEvent: preview }
+
+    // The date in Thailand (UTC+7), whatever clock the server or visitor has
+    const now = new Date(Date.now() + 7 * 60 * 60 * 1000)
+    const currentMonth = now.getUTCMonth() + 1 // 1-12
+    const currentDay = now.getUTCDate()
 
     // Find the first event that matches the current date
     const activeEvent = seasonalEvents.find((event) => {

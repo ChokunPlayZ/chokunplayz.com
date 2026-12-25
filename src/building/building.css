@@ -573,6 +573,20 @@
   .print::after {
     right: 26px;
   }
+  .print.glasses {
+    width: 216px;
+  }
+  .print.bun {
+    left: auto;
+    right: 48px;
+    top: 90px;
+    width: 156px;
+  }
+  .print.pixel {
+    left: 5%;
+    top: 40px;
+    width: 176px;
+  }
   .studio-photos {
     margin: 0 calc(var(--wl) * -1);
     padding: 0 var(--wl);
@@ -856,6 +870,137 @@
     flex: 1;
   }
 
+  /* ---------- birthdays ---------- */
+  .note {
+    color: var(--link);
+  }
+  .roof-bunting {
+    position: absolute;
+    left: var(--rx, 112px);
+    right: 0;
+    bottom: calc(var(--ry, 24px) - 22px);
+    height: 28px;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .roof-bunting svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .roof-bunting path,
+  .balloon path {
+    stroke: #10141c;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+  .roof-bunting .line {
+    fill: none;
+  }
+  &:not(.up) :is(.roof-bunting, .balloons) {
+    visibility: hidden;
+  }
+
+  /* tied to the edge of the roof; tap one and it pops */
+  .balloons {
+    position: absolute;
+    left: calc(100% - 26px);
+    bottom: var(--ry, 24px);
+    z-index: 2;
+  }
+  .balloon {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: var(--len);
+    transform-origin: 50% 100%;
+    transform: rotate(var(--lean));
+    animation: balloon-sway 5s ease-in-out var(--late) infinite alternate;
+  }
+  .balloon svg {
+    position: absolute;
+    left: -30px;
+    top: 0;
+    width: 60px;
+    height: 100%;
+    max-width: none;
+    /* the string ends at the roof */
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .balloon .line {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.2;
+  }
+  .balloon .skin {
+    cursor: pointer;
+    pointer-events: auto;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .balloon.off .line {
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .balloon.off .skin {
+    pointer-events: none;
+    animation: balloon-pop 0.16s ease-out both;
+  }
+  .balloon i {
+    position: absolute;
+    left: -4px;
+    top: 28px;
+    width: 8px;
+    height: 8px;
+    background: var(--c);
+    border: 1px solid var(--ink);
+    animation: balloon-bits 0.9s cubic-bezier(0.2, 0.7, 0.5, 1) both;
+  }
+
+  /* falls once, when the page opens */
+  .confetti {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 100vw;
+    height: 100svh;
+    transform: translateX(-50%);
+    overflow: clip;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .confetti i {
+    position: absolute;
+    left: var(--x);
+    top: -16px;
+    width: 8px;
+    height: 12px;
+    background: var(--c);
+    border: 1px solid var(--ink);
+    animation: confetti-fall var(--t) linear var(--late) both;
+  }
+  [data-look='itsuki'] & .confetti i {
+    width: 15px;
+    height: 15px;
+    border: 0;
+    clip-path: polygon(
+      50% 0,
+      64% 33%,
+      98% 35%,
+      72% 58%,
+      80% 92%,
+      50% 74%,
+      20% 92%,
+      28% 58%,
+      2% 35%,
+      36% 33%
+    );
+  }
+
   /* lamps coming on */
   .flick {
     animation: lamp-flick 0.5s steps(1) var(--fd, 0s) both;
@@ -973,7 +1118,8 @@
       clip-path: inset(-400px -400px 0 -400px);
     }
     .corner img {
-      max-height: 220px;
+      /* stays under the button that leads to the blog */
+      max-height: 146px;
     }
     /* the lift button holds the directory here */
     .side {
@@ -1048,8 +1194,15 @@
     .corner {
       left: -8px;
     }
-    .corner img {
-      max-height: 146px;
+    .balloons {
+      left: 26px;
+    }
+    .balloon {
+      height: calc(var(--len) * 0.44);
+    }
+    .balloon svg {
+      left: -21px;
+      width: 42px;
     }
     .hello {
       width: auto;
@@ -1218,6 +1371,19 @@
       padding: 5px;
       border-width: 2px;
     }
+    .print.glasses {
+      width: 116px;
+    }
+    .print.bun {
+      right: 14px;
+      top: 22px;
+      width: 88px;
+    }
+    .print.pixel {
+      left: 14px;
+      top: 26px;
+      width: 104px;
+    }
     .print::before,
     .print::after {
       height: 34px;
@@ -1306,6 +1472,8 @@
 
   @media (prefers-reduced-motion: reduce) {
     .cut,
+    .confetti,
+    .balloon.off,
     .snow.off,
     .front,
     .typing {
@@ -1347,7 +1515,7 @@
     border-color: var(--spot);
   }
   .car s {
-    border-color: #0f172a;
+    border-color: var(--paper);
   }
 }
 
@@ -1361,6 +1529,31 @@
   to {
     transform: translateY(560px) rotate(calc(var(--tilt) * 5));
     opacity: 0;
+  }
+}
+@keyframes balloon-sway {
+  from {
+    transform: rotate(calc(var(--lean) - 2deg));
+  }
+  to {
+    transform: rotate(calc(var(--lean) + 2deg));
+  }
+}
+@keyframes balloon-pop {
+  to {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+@keyframes balloon-bits {
+  to {
+    transform: translate(var(--dx), var(--dy)) rotate(260deg);
+    opacity: 0;
+  }
+}
+@keyframes confetti-fall {
+  to {
+    transform: translate(var(--dx), calc(100svh + 30px)) rotate(var(--spin));
   }
 }
 @keyframes lamp-flick {

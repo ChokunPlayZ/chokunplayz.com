@@ -7,6 +7,7 @@ import {
   Scene,
   View,
   cutouts,
+  dayLook,
   dpr,
   prepareThemes,
   rng,
@@ -826,6 +827,7 @@ export function mountBuilding(
         phone: geo.phone,
         text,
         R: rng('sky'),
+        look: dayLook(),
       }),
     )
     el.replaceChildren(picture)

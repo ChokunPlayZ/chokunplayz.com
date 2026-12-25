@@ -43,7 +43,7 @@ function snowBank(w: number, h: number, seed: string): Array<Lump> {
   })
 }
 
-function useWidth() {
+export function useWidth() {
   const ref = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(0)
   useEffect(() => {

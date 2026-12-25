@@ -3,13 +3,14 @@ import { memo, useEffect, useRef, useState } from 'react'
 import { ThemeToggle } from '../ThemeToggle'
 import { CopyLine } from './CopyLine'
 import { FloorBadge } from './FloorBadge'
+import { Balloons, Confetti, RoofBunting } from './Party'
 import { RoofSnow, SnowCap } from './Snow'
 import { StudioPhotos } from './StudioPhotos'
-import { StudioPrint } from './StudioPrint'
+import { HangingPrint } from './HangingPrint'
 import { Typing } from './Typing'
 import type { Floor, FloorId } from '@/building/floors'
 import type { RoomName } from '@/building/rooms'
-import type { SeasonalConfig } from '@/data/seasonal'
+import type { DayLook, SeasonalConfig } from '@/data/seasonal'
 import type { BlogPostMeta } from '@/lib/blog'
 import { mountBuilding } from '@/building/building'
 import { FLOORS, floorById } from '@/building/floors'
@@ -138,6 +139,7 @@ const Roof = memo(function Roof({ event }: { event: SeasonalConfig | null }) {
       <div className="hello">
         <h1>Hello, I'm {profile.name}</h1>
         <Typing />
+        {event?.note && <p className="say note">{event.note}</p>}
         <p className="say">{profile.intro}</p>
         <ul className="soc" aria-label="Find me on">
           {socials.map((s) => (
@@ -156,6 +158,9 @@ const Roof = memo(function Roof({ event }: { event: SeasonalConfig | null }) {
         </Link>
       </div>
       {event?.snow.enabled && <RoofSnow />}
+      {event?.look && <RoofBunting look={event.look} />}
+      {event?.look === 'birthday' && <Balloons />}
+      {event?.look && <Confetti look={event.look} />}
       {event?.waifu.enabled && (
         <div className="corner">
           <img src={event.waifu.url} alt={event.waifu.alt ?? ''} />
@@ -165,7 +170,14 @@ const Roof = memo(function Roof({ event }: { event: SeasonalConfig | null }) {
   )
 })
 
-const Floors = memo(function Floors({ posts }: { posts: Array<BlogPostMeta> }) {
+const Floors = memo(function Floors({
+  posts,
+  look,
+}: {
+  posts: Array<BlogPostMeta>
+  look?: DayLook
+}) {
+  const itsuki = look === 'itsuki'
   return (
     <div className="floors">
       <section className="row" id="about">
@@ -263,7 +275,7 @@ const Floors = memo(function Floors({ posts }: { posts: Array<BlogPostMeta> }) {
             </p>
           </div>
           <Stage room="studio">
-            <StudioPrint />
+            <HangingPrint print={itsuki ? 'glasses' : 'ramen'} />
           </Stage>
           <StudioPhotos />
         </Cell>
@@ -290,7 +302,7 @@ const Floors = memo(function Floors({ posts }: { posts: Array<BlogPostMeta> }) {
               Read all my posts
             </Link>
           </div>
-          <Stage room="books" />
+          <Stage room="books">{itsuki && <HangingPrint print="bun" />}</Stage>
         </Cell>
       </section>
 
@@ -333,7 +345,7 @@ const Floors = memo(function Floors({ posts }: { posts: Array<BlogPostMeta> }) {
               label="Copy the command"
             />
           </div>
-          <Stage room="keys" />
+          <Stage room="keys">{itsuki && <HangingPrint print="pixel" />}</Stage>
         </Cell>
       </section>
 
@@ -375,7 +387,7 @@ export function Building({
               <Signs current={current} snow={event?.snow.enabled} />
             </div>
           </nav>
-          <Floors posts={posts} />
+          <Floors posts={posts} look={event?.look} />
         </div>
         <div className="earth" aria-hidden="true" />
         <footer className="foot">
