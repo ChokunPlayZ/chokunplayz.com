@@ -60,7 +60,7 @@ export const seasonalEvents: Array<SeasonalEvent> = [
       intensity: 0,
     },
     look: 'itsuki',
-    note: "Happy birthday, Itsuki! The whole building is yours today, and so are the meat buns.",
+    note: 'Happy birthday, Itsuki! The whole building is yours today, and so are the meat buns.',
   },
 
   // My own birthday
@@ -87,9 +87,10 @@ export const seasonalEvents: Array<SeasonalEvent> = [
       endDay: 15,
     },
     waifu: {
-      enabled: false, // No waifu generally
-      url: '',
-      position: 'bottom-right',
+      enabled: true,
+      url: '/waifu/itsuki-santa.webp',
+      alt: 'Itsuki Nakano in a Santa hat, pouting in the corner',
+      position: 'bottom-left',
     },
     snow: {
       enabled: true,

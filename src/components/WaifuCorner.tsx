@@ -21,6 +21,8 @@ const HIDDEN_TRANSFORMS = {
 } as const
 
 const PROXIMITY_PX = 220
+/** The room beside a page's text, which is 1040px wide at most. */
+const MARGIN = 'calc(50vw - 520px)'
 
 export function WaifuCorner({ url, position, styles }: WaifuCornerProps) {
   const [isVisible, setIsVisible] = useState(false)
@@ -62,7 +64,8 @@ export function WaifuCorner({ url, position, styles }: WaifuCornerProps) {
 
   return (
     <div
-      className="fixed z-50 pointer-events-none transition-transform duration-500 ease-in-out"
+      /* without that room she would sit on the text */
+      className="hidden min-[1240px]:block fixed z-50 pointer-events-none transition-transform duration-500 ease-in-out"
       style={{
         ...CORNER_POSITIONS[position],
         ...styles,
@@ -75,7 +78,7 @@ export function WaifuCorner({ url, position, styles }: WaifuCornerProps) {
         className="block drop-shadow-2xl"
         style={{
           maxHeight: '300px',
-          maxWidth: '300px',
+          maxWidth: `min(300px, ${MARGIN})`,
           width: 'auto',
           height: 'auto',
         }}

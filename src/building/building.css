@@ -179,7 +179,8 @@
     width: auto;
     height: auto;
     max-width: 300px;
-    max-height: 300px;
+    /* a short window: her head stays under the greeting */
+    max-height: min(300px, 84svh - 345px);
   }
 
   /* ---------- sign stack ---------- */
