@@ -84,9 +84,39 @@
     padding-top: clamp(80px, 16vh, 168px);
   }
   .hello h1 {
+    display: grid;
+    width: fit-content;
+    align-items: center;
     font-size: 32px;
     line-height: 1.25;
     letter-spacing: 0.01em;
+  }
+  .hello h1 span {
+    grid-area: 1 / 1;
+    pointer-events: none;
+    transform-origin: left center;
+  }
+  .hello h1 [lang='ja'] {
+    font-size: 0.8em;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .hello h1:not(:hover) [lang='ja'],
+  .hello h1:hover span:first-child {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hello h1 span {
+      transition:
+        opacity 240ms,
+        filter 240ms,
+        transform 240ms;
+    }
+    .hello h1:not(:hover) [lang='ja'],
+    .hello h1:hover span:first-child {
+      filter: blur(5px);
+      transform: scaleX(0.9);
+    }
   }
   .typing,
   .typing-still {
@@ -1157,6 +1187,9 @@
     }
     .hello h1 {
       white-space: nowrap;
+    }
+    .hello h1 [lang='ja'] {
+      font-size: 0.64em;
     }
     .typing,
     .typing-still {

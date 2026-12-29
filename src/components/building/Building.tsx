@@ -132,12 +132,32 @@ function Lift({ floor }: { floor: Floor }) {
   )
 }
 
+function Greeting() {
+  const [greeting, setGreeting] = useState('こんにちは')
+
+  function updateGreeting() {
+    const hour = new Date().getHours()
+    if (hour >= 5 && hour < 11) setGreeting('おはよう')
+    else if (hour >= 11 && hour < 18) setGreeting('こんにちは')
+    else setGreeting('こんばんは')
+  }
+
+  return (
+    <h1 onPointerEnter={updateGreeting}>
+      <span>Hello, I'm {profile.name}</span>
+      <span lang="ja" aria-hidden="true">
+        {greeting}、チョウクンです
+      </span>
+    </h1>
+  )
+}
+
 const Roof = memo(function Roof({ event }: { event: SeasonalConfig | null }) {
   return (
     <section className="roof" id="roof">
       <Stage room="roof" />
       <div className="hello">
-        <h1>Hello, I'm {profile.name}</h1>
+        <Greeting />
         <Typing />
         {event?.note && <p className="say note">{event.note}</p>}
         <p className="say">{profile.intro}</p>
