@@ -132,7 +132,19 @@ function Lift({ floor }: { floor: Floor }) {
   )
 }
 
+function greetingLetters(text: string) {
+  return Array.from(text, (letter, index) => (
+    <span
+      key={index}
+      style={{ '--step': index / (text.length - 1) } as React.CSSProperties}
+    >
+      {letter}
+    </span>
+  ))
+}
+
 function Greeting() {
+  const english = `Hello, I'm ${profile.name}`
   const [greeting, setGreeting] = useState('こんにちは')
 
   function updateGreeting() {
@@ -143,10 +155,10 @@ function Greeting() {
   }
 
   return (
-    <h1 onPointerEnter={updateGreeting}>
-      <span>Hello, I'm {profile.name}</span>
+    <h1 onPointerEnter={updateGreeting} aria-label={english}>
+      <span aria-hidden="true">{greetingLetters(english)}</span>
       <span lang="ja" aria-hidden="true">
-        {greeting}、チョウクンです
+        {greetingLetters(`${greeting}、チョウクンです`)}
       </span>
     </h1>
   )

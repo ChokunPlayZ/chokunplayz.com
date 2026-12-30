@@ -91,31 +91,37 @@
     line-height: 1.25;
     letter-spacing: 0.01em;
   }
-  .hello h1 span {
+  .hello h1 > span {
     grid-area: 1 / 1;
     pointer-events: none;
-    transform-origin: left center;
+    white-space: pre;
   }
   .hello h1 [lang='ja'] {
+    font-family: var(--font-sans);
+    font-weight: 600;
     font-size: 0.8em;
-    white-space: nowrap;
     user-select: none;
   }
-  .hello h1:not(:hover) [lang='ja'],
-  .hello h1:hover span:first-child {
+  .hello h1:not(:hover) [lang='ja'] span,
+  .hello h1:hover > span:first-child span {
     opacity: 0;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .hello h1 span {
+    .hello h1 span span {
+      display: inline-block;
       transition:
-        opacity 240ms,
-        filter 240ms,
-        transform 240ms;
+        opacity 100ms,
+        transform 140ms;
+      transition-delay: calc((1 - var(--step)) * 420ms);
     }
-    .hello h1:not(:hover) [lang='ja'],
-    .hello h1:hover span:first-child {
-      filter: blur(5px);
-      transform: scaleX(0.9);
+    .hello h1:hover span span {
+      transition-delay: calc(var(--step) * 420ms);
+    }
+    .hello h1:not(:hover) [lang='ja'] span {
+      transform: translateY(0.25em) rotateX(-90deg);
+    }
+    .hello h1:hover > span:first-child span {
+      transform: translateY(-0.25em) rotateX(90deg);
     }
   }
   .typing,
