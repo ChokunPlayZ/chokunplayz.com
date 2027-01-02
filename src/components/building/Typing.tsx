@@ -50,30 +50,26 @@ export function Typing() {
     const run = async () => {
       await document.fonts.ready
       if (stopped) return
-      const start = el.querySelector<HTMLElement>('.im-a')!.offsetWidth
       const caret = el.querySelector<HTMLElement>('.caret')!
-      caret.style.left = start + 'px'
-      const words = [...el.querySelectorAll<HTMLElement>('.word')].map(
-        (word) => {
-          word.style.left = start + 'px'
-          const text = document
-            .createTreeWalker(word, NodeFilter.SHOW_TEXT)
-            .nextNode() as Text
-          const range = document.createRange()
-          const left = word.getBoundingClientRect().left
-          const stops = [0]
-          for (let i = 1; i <= text.length; i++) {
-            range.setStart(text, 0)
-            range.setEnd(text, i)
-            stops.push(range.getBoundingClientRect().right - left)
-          }
-          return { word, stops, width: word.offsetWidth }
-        },
-      )
-      const type = async (
-        { word, stops, width }: (typeof words)[number],
-        erase = false,
-      ) => {
+      const words = [...el.querySelectorAll<HTMLElement>('.word')]
+      // measured on every use: folding a phone or a late font resizes the text
+      const measure = (word: HTMLElement) => {
+        const text = document
+          .createTreeWalker(word, NodeFilter.SHOW_TEXT)
+          .nextNode() as Text
+        const range = document.createRange()
+        // from the inner span, which moves together with the text
+        const left = word.firstElementChild!.getBoundingClientRect().left
+        const stops = [0]
+        for (let i = 1; i <= text.length; i++) {
+          range.setStart(text, 0)
+          range.setEnd(text, i)
+          stops.push(range.getBoundingClientRect().right - left)
+        }
+        return { stops, width: word.offsetWidth }
+      }
+      const type = async (word: HTMLElement, erase = false) => {
+        const { stops, width } = measure(word)
         const steps = erase ? [...stops].reverse() : stops
         const n = steps.length
         const frames = (at: (x: number) => number): Array<Keyframe> => [
@@ -127,7 +123,7 @@ export function Typing() {
           await type(words[i])
           // don't erase the link while someone is about to use it
           do await blink()
-          while (words[i].word.matches(':hover, :focus-within'))
+          while (words[i].matches(':hover, :focus-within'))
           await type(words[i], true)
         }
     }
@@ -145,21 +141,22 @@ export function Typing() {
     <>
       <p className="typing" ref={ref}>
         <span className="sr-only">I'm a {profile.titles.join(', ')}</span>
-        <span className="im-a" aria-hidden="true">
-          I'm a&nbsp;
-        </span>
-        {profile.titles.map((title) => (
-          <span
-            key={title}
-            className="word"
-            aria-hidden={title === REST_TITLE ? undefined : true}
-          >
-            <span>
-              <Title title={title} />
+        <span aria-hidden="true">I'm a&nbsp;</span>
+        {/* zero-width, so the words start wherever the prefix ends */}
+        <span className="words">
+          {profile.titles.map((title) => (
+            <span
+              key={title}
+              className="word"
+              aria-hidden={title === REST_TITLE ? undefined : true}
+            >
+              <span>
+                <Title title={title} />
+              </span>
             </span>
-          </span>
-        ))}
-        <span className="caret" />
+          ))}
+          <span className="caret" />
+        </span>
       </p>
       {/* shown instead when the reader asked for less motion */}
       <p className="typing-still">

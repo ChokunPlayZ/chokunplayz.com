@@ -138,8 +138,16 @@
   .typing-still {
     display: none;
   }
+  .typing .words {
+    position: relative;
+    display: inline-block;
+    width: 0;
+    height: 1.5em;
+    vertical-align: top;
+  }
   .typing .word {
     position: absolute;
+    left: 0;
     top: -10px;
     overflow: hidden;
     visibility: hidden;
@@ -159,6 +167,7 @@
   }
   .typing .caret {
     position: absolute;
+    left: 0;
     top: 0.2em;
     width: 2px;
     height: 1.1em;
@@ -1187,8 +1196,13 @@
 
   @media (min-width: 700px) and (max-width: 1139px) {
     --st: 92px;
+    /* room for the guest in the corner under the button, even on a squarish screen */
+    .roof {
+      min-height: clamp(700px, calc(100svh - 190px), 750px);
+    }
     .hello {
-      width: 290px;
+      /* all the social links on one row */
+      width: 340px;
       padding-left: 12px;
     }
     .hello h1 {
